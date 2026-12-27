@@ -3,8 +3,10 @@
 import { init, registerEditorComponent } from '@sveltia/cms';
 import { config } from './config';
 import { inText } from './in-text';
+import { releaseDatabaseWhenHidden } from './storage';
 import { prepareChosenVideos } from './video';
 
+releaseDatabaseWhenHidden();
 prepareChosenVideos();
 for (const component of inText) registerEditorComponent(component);
 init({ config });

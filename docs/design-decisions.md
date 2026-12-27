@@ -165,3 +165,11 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 **Reason.** An empty section makes a site look abandoned.
 
 **Rejected.** Comments, tags and counts of readers, because each needs either a server or upkeep, and a few posts gain nothing from them.
+
+## The form lets go of its database when it is out of sight
+
+**Choice.** A tab with the form closes its connection to the browser's database as soon as the tab is hidden, and opens it again when it is next needed (`frontend/admin/storage.ts`).
+
+**Reason.** A phone suspends hidden tabs. A suspended tab that still held the database kept every other tab waiting, and the form stopped with "Timed out opening the database".
+
+**Rejected.** Asking for one tab only, because the next forgotten tab would bring the error back.
