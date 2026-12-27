@@ -25,7 +25,7 @@ const sections = (['Positions', 'Teaching', 'Publications', 'Education'] as cons
             <li>
               <h3>{data.title}</h3>
               <p class="quiet">
-                {data.organisation}. {period(data.start, data.end)}.
+                {data.website ? <a href={data.website}>{data.organisation}</a> : data.organisation}. {period(data.start, data.end)}.
               </p>
               <Content />
               <Needs items={data.needs} />

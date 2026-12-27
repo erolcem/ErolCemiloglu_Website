@@ -57,6 +57,8 @@ const experience = defineCollection({
   schema: z.object({
     title: z.string(),
     organisation: z.string(),
+    /** The organisation's own home page. Its name then links there. */
+    website: z.url({ protocol: /^https$/ }).optional(),
     section: z.enum(['Positions', 'Teaching', 'Publications', 'Education']),
     start: month,
     end: month.optional(),
