@@ -44,9 +44,9 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 
 ## Video plays quietly and can be stopped
 
-**Choice.** On Home, a clip plays without sound while it is in view and has a pause button. On a project's own page the reader starts it. Readers who have asked their device for less motion see a still picture.
+**Choice.** On Home and Experience, a clip plays without sound while it is in view and has a pause button. On a project's own page the reader starts it. Readers who have asked their device for less motion see a still picture.
 
-**Reason.** Moving machines are the best evidence on the site, but motion that cannot be stopped makes a page hard to read for some people. Each clip is under 1 MB, and one is fetched only when it is about to play.
+**Reason.** Moving machines are the best evidence on the site, but motion that cannot be stopped makes a page hard to read for some people. Each clip is under 1.5 MB, and one is fetched only when it is about to play.
 
 **Rejected.** Animated GIFs, which cannot be paused and are several times larger, and an embedded player, which would let another company follow the readers.
 
