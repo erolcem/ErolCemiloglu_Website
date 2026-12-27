@@ -9,28 +9,47 @@ const needs = z.array(z.string()).default([]);
 
 const work = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/work' }),
+  // A project needs only a title, a summary, a date and an order. It gets a page of its own
+  // once there is text below the front matter, and a place among the large ones once it has a picture.
   schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      // One or two sentences: shown in lists, search results and shared links.
-      summary: z.string().max(200),
-      role: z.string(),
-      start: month,
-      end: month.optional(),
-      // Position in the lists, from 1. The home page shows the first three.
-      order: z.number(),
-      // The still picture. A video of the same name beside it is used if there is one.
-      poster: image(),
-      alt: z.string(),
-      caption: z.string(),
-      tools: z.array(z.string()),
-      links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
-      // The stages of the system in order, drawn as a diagram.
-      stages: z.array(z.object({ name: z.string(), detail: z.string() })).default([]),
-      // A draft appears in `npm run dev` only.
-      draft: z.boolean().default(false),
-      needs,
-    }),
+    z
+      .object({
+        title: z.string(),
+        // One or two sentences: shown in lists, search results and shared links.
+        summary: z.string().max(200),
+        start: month,
+        end: month.optional(),
+        // Position in the lists, from 1. The first three with a picture are large on the home page.
+        order: z.number(),
+        role: z.string().optional(),
+        // The still picture. A video of the same name beside it is used if there is one.
+        poster: image().optional(),
+        alt: z.string().optional(),
+        caption: z.string().optional(),
+        // What came of it, in a few words, such as "Won the hackathon".
+        result: z.string().max(60).optional(),
+        // A measured result, drawn as bars. `basis` says what the measurement rests on.
+        measure: z
+          .object({
+            what: z.string(),
+            unit: z.string(),
+            basis: z.string(),
+            values: z.array(z.object({ label: z.string(), value: z.number().positive() })).min(2),
+          })
+          .optional(),
+        // The stages of the system in order, drawn as a diagram.
+        stages: z.array(z.object({ name: z.string(), detail: z.string() })).default([]),
+        tools: z.array(z.string()).default([]),
+        // A public repository on GitHub, as owner/name.
+        repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'Write the repository as owner/name.').optional(),
+        // The main language, for a repository whose language GitHub names wrongly.
+        language: z.string().optional(),
+        links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+        // A draft appears in `npm run dev` only.
+        draft: z.boolean().default(false),
+        needs,
+      })
+      .refine((data) => !data.poster || (data.alt && data.caption), 'A picture needs `alt` and `caption` as well.'),
 });
 
 const experience = defineCollection({
@@ -48,7 +67,7 @@ const experience = defineCollection({
 
 const pages = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/pages' }),
-  schema: z.object({ description: z.string().max(200), needs }),
+  schema: z.object({ description: z.string().max(200), headline: z.string().optional(), needs }),
 });
 
 export const collections = { work, experience, pages };

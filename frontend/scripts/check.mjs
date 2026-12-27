@@ -88,6 +88,14 @@ for (const { source, destination } of config.redirects) {
   if (fileFor(source)) problems.push(`vercel.json: the redirect from ${source} hides a page.`);
 }
 
+// No page leads to a repository that scripts/repos.mjs found closed to visitors.
+const repos = JSON.parse(readFileSync('src/repos.json', 'utf8'));
+for (const name of Object.keys(repos).filter((key) => repos[key].missing)) {
+  for (const [page, html] of parsed) {
+    if (html.querySelector(`a[href^="https://github.com/${name}"]`)) problems.push(`${page}: visitors cannot open ${name}.`);
+  }
+}
+
 // Nothing unfinished and nothing secret leaves the building.
 const content = readContent();
 const needs = content.flatMap((entry) => entry.needs);

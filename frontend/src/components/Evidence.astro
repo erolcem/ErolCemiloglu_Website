@@ -1,0 +1,30 @@
+---
+// One large project: what it is, its footage, and whatever proof it has.
+import type { Work } from '../content';
+import Clip from './Clip.astro';
+import Links from './Links.astro';
+import Measure from './Measure.astro';
+import Stages from './Stages.astro';
+
+interface Props {
+  entry: Work;
+  eager?: boolean;
+}
+const { entry, eager = false } = Astro.props;
+const { title, summary, poster, measure, stages } = entry.data;
+---
+
+<article class:list={['evidence', { square: poster && poster.width === poster.height }]}>
+  <div class="head">
+    <h2>{title}</h2>
+    <div>
+      <p>{summary}</p>
+      <Links entry={entry} />
+    </div>
+  </div>
+  <div class:list={['proof', { measured: measure }]}>
+    <Clip entry={entry} ambient eager={eager} />
+    {measure && <Measure measure={measure} />}
+  </div>
+  <Stages stages={stages} />
+</article>

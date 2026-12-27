@@ -44,19 +44,43 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 
 ## Video plays quietly and can be stopped
 
-**Choice.** On Home and Work, a clip plays without sound while it is in view and has a pause button. On a project's own page the reader starts it. Readers who have asked their device for less motion see a still picture.
+**Choice.** On Home, a clip plays without sound while it is in view and has a pause button. On a project's own page the reader starts it. Readers who have asked their device for less motion see a still picture.
 
-**Reason.** Moving machines are the best evidence on the site, but motion that cannot be stopped makes a page hard to read for some people. The clips were cropped and compressed from about 7 MB to 1.8 MB together, and one is fetched only when it is about to play.
+**Reason.** Moving machines are the best evidence on the site, but motion that cannot be stopped makes a page hard to read for some people. Each clip is under 1 MB, and one is fetched only when it is about to play.
 
 **Rejected.** Animated GIFs, which cannot be paused and are several times larger, and an embedded player, which would let another company follow the readers.
 
-## The appearance is plain
+## The page is black and the footage carries the colour
 
-**Choice.** There is one typeface, Instrument Sans, stored with the site. There is one accent colour, used for links and for the diagram. The page follows the reader's light or dark setting.
+**Choice.** Every page is black, with white and grey text in one typeface, Archivo, which is stored with the site. Lines, buttons and diagrams have no colour of their own.
 
-**Reason.** The videos carry the colour and the interest. One typeface served from the same address loads quickly and tells no third party who is reading.
+**Reason.** The recordings of machines are the only colour on the page, so the eye goes to the work. One typeface served from the same address loads quickly and tells no third party who is reading.
 
-**Rejected.** Gradients, glowing cards, badges and fonts from an outside service.
+**Rejected.** A light setting beside the dark one, because the footage was judged against black. Three earlier Home pages with hand-made opening pictures were also rejected: a picture made for one page has to be made again when the work changes, whereas this design is drawn from the content.
+
+## Home leads with evidence
+
+**Choice.** The first three projects that have a picture each receive a large place, where the footage stands beside whatever proof the project has. A measured result is drawn as bars to scale, and a system is drawn as its stages. Up to six more projects follow as rows, and Work lists all of them.
+
+**Reason.** A visitor can judge a result in a moment, and a claim without one is easy to pass over. The arrangement was tested with thirty projects and keeps its shape, because only the list grows.
+
+**Rejected.** An index in which every project is one line, because it hides the results until a visitor chooses. A wall of footage, because it shows that something moved but not how well it worked.
+
+## A project is one file
+
+**Choice.** A project needs a title, a summary, a date and a position. A picture, a result, a measurement, stages, a repository and a text are each optional, and the pages arrange themselves by what is there.
+
+**Reason.** A small project can be added in a minute, and it can grow into a large one without moving.
+
+**Rejected.** A separate list of smaller pieces, which is where they were at first, because each would have had to be rewritten to be promoted.
+
+## Repository facts are read when the site is built
+
+**Choice.** `scripts/repos.mjs` asks GitHub for the language and the last change of each repository. The answers are kept in `src/repos.json`, and the stored values stand if GitHub does not answer. A repository that visitors cannot open loses its link.
+
+**Reason.** The facts stay true without anybody typing them, and no reader's browser has to call GitHub.
+
+**Rejected.** Counts of stars and graphs of activity, because neither says whether the work was good.
 
 ## Addresses are permanent
 

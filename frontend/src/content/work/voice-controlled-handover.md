@@ -1,16 +1,24 @@
 ---
 title: Talking to a robot while building with it
-summary: An experiment with 21 people tested whether a voice assistant helps someone who assembles scaffolding with a robot. It improved timing and raised the workload.
+summary: We asked 21 people to assemble scaffolding with a robot, once in silence and once with a voice assistant. Speech shortened the wait and raised the workload.
 role: Research assistant and co-author
 start: "2025-05"
 end: "2026-02"
-order: 2
+order: 1
 poster: ../../assets/media/voice-controlled-handover.jpg
 alt: A robot arm on a mobile base holds out a white pipe to a person crouching beside a scaffold frame
 caption: The robot brings a pipe to the scaffold, where a person in a motion-capture suit is waiting to fix it in place.
+result: 10 seconds less waiting before each handover
+measure:
+  what: Time spent standing ready before each handover
+  unit: s
+  basis: The time fell for all 19 people whose recordings were complete. Workload rose from 43.4 to 61.4 on the NASA Task Load Index.
+  values:
+    - { label: Silent robot, value: 25.2 }
+    - { label: With voice, value: 15.2 }
 tools: [ROS 2, Python, UR10e arm, MiR100 mobile base, Xsens and OptiTrack motion capture]
 links:
-  - label: The published paper
+  - label: Published paper
     url: https://doi.org/10.22260/ISARC2026/0132
 needs:
   - Which parts of the experiment and the analysis were yours, since the paper has three authors.
