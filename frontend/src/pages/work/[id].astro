@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Clip from '../../components/Clip.astro';
 import Links from '../../components/Links.astro';
@@ -27,38 +28,43 @@ const { Content } = await render(entry);
 
 <Base title={data.title} description={data.summary} preview={data.poster} previewAlt={data.alt}>
   <article class="project">
-    <h1>{data.title}</h1>
-    <p class="lead">{data.summary}</p>
-    <Links entry={entry} story={false} />
-
-    {
-      data.poster && (
-        <figure class:list={['main-clip', { narrow: data.poster.width < 800 }]}>
-          <Clip entry={entry} eager />
-          <figcaption>{data.caption}</figcaption>
-        </figure>
-      )
-    }
+    <div class:list={['open', { pictured: data.poster }]}>
+      <div>
+        <h1>{data.title}</h1>
+        <p class="lead">{data.summary}</p>
+        <Links entry={entry} story={false} />
+      </div>
+      {
+        data.poster && (
+          <figure>
+            <Clip entry={entry} eager />
+            <figcaption>{data.caption}</figcaption>
+          </figure>
+        )
+      }
+    </div>
     {data.measure && <Measure measure={data.measure} />}
     <Stages stages={data.stages} />
 
     <Needs items={data.needs} />
 
-    <div class="with-facts">
-      <dl class="facts">
-        {data.role && <div><dt>My role</dt><dd>{data.role}</dd></div>}
-        <div><dt>When</dt><dd>{period(data.start, data.end)}</dd></div>
-        {data.tools.length > 0 && <div><dt>Built with</dt><dd>{data.tools.join(', ')}</dd></div>}
-      </dl>
-      <div class="prose"><Content /></div>
-    </div>
+    <dl class="facts">
+      {data.role && <div><dt>My role</dt><dd>{data.role}</dd></div>}
+      <div><dt>When</dt><dd>{period(data.start, data.end)}</dd></div>
+      {data.tools.length > 0 && <div><dt>Built with</dt><dd>{data.tools.join(', ')}</dd></div>}
+    </dl>
+    <div class="prose sections"><Content /></div>
   </article>
 
   {
     next && (
-      <p class="next">
-        Next: <a href={`/work/${next.id}`}>{next.data.title}</a>
-      </p>
+      <a class="next" href={`/work/${next.id}`}>
+        {next.data.poster && <Image src={next.data.poster} alt="" height={240} loading="lazy" />}
+        <span>
+          <span class="quiet">Next project</span>
+          <strong>{next.data.title}</strong>
+        </span>
+      </a>
     )
   }
 </Base>

@@ -44,27 +44,53 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 
 ## Video plays quietly and can be stopped
 
-**Choice.** On Home and Experience, a clip plays without sound while it is in view and has a pause button. On a project's own page the reader starts it. Readers who have asked their device for less motion see a still picture.
+**Choice.** A clip plays without sound while it is in view and has a pause button. Readers who have asked their device for less motion see a still picture with the browser's own controls.
 
-**Reason.** Moving machines are the best evidence on the site, but motion that cannot be stopped makes a page hard to read for some people. Each clip is under 1.5 MB, and one is fetched only when it is about to play.
+**Reason.** Moving machines are the best evidence on the site, but motion that cannot be stopped makes a page hard to read for some people. Each clip is under 1.5 MB, and one is fetched only when it is about to play. The button is small and stands in a corner, because the first one covered much of the picture on a phone.
 
-**Rejected.** Animated GIFs, which cannot be paused and are several times larger, and an embedded player, which would let another company follow the readers.
+**Rejected.** Animated GIFs, which cannot be paused and are several times larger, and an embedded player, which would let another company follow the readers. On a project's own page the reader once had to start the clip, but it is now the same clip that was already moving on Home, so stopping it there would look like a fault.
 
 ## The page is black and the footage carries the colour
 
-**Choice.** Every page is black, with white and grey text in one typeface, Archivo, which is stored with the site. Lines, buttons and diagrams have no colour of their own.
+**Choice.** Every page is black, with white and grey text in one typeface, Host Grotesk, which is stored with the site. Lines, buttons and diagrams have no colour of their own.
 
 **Reason.** The recordings of machines are the only colour on the page, so the eye goes to the work. One typeface served from the same address loads quickly and tells no third party who is reading.
 
 **Rejected.** A light setting beside the dark one, because the footage was judged against black. Three earlier Home pages with hand-made opening pictures were also rejected: a picture made for one page has to be made again when the work changes, whereas this design is drawn from the content.
 
-## Home leads with evidence
+## Home is one viewer
 
-**Choice.** The first three projects that have a picture each receive a large place, where the footage stands beside whatever proof the project has. A measured result is drawn as bars to scale, and a system is drawn as its stages. Up to six more projects follow as rows, and Work lists all of them.
+**Choice.** Home names every project in a list, beside one screen that shows the footage, the result, the stages and the code of the chosen one. On a computer the pointer or the keyboard chooses. On a phone the screen stays at the top, and the list chooses as it scrolls beneath. Work keeps every summary in plain rows.
 
-**Reason.** A visitor can judge a result in a moment, and a claim without one is easy to pass over. The arrangement was tested with thirty projects and keeps its shape, because only the list grows.
+**Reason.** A visitor sees the extent of the work on the first screen, and each new project adds one line. Evidence always appears in the same place, so projects are easy to compare. The page scrolls in the ordinary way, because people lose their way on pages that take control of scrolling. The arrangement was tested with thirty projects.
 
-**Rejected.** An index in which every project is one line, because it hides the results until a visitor chooses. A wall of footage, because it shows that something moved but not how well it worked.
+**Cost.** A visitor who never moves the pointer sees the evidence for the first project only, which is why the strongest one comes first and why Work exists. A project without footage shows a few words on a plain panel.
+
+**Rejected.** The first version of this site gave three projects a large place each and listed the others below. On a laptop it cut the first clip in half and hid everything else. Two other directions were built and compared: a tightened form of that version, which grows long, and a wall of tiles sized by their evidence, which is the least calm.
+
+## A measured time runs at its true speed
+
+**Choice.** A bar that stands for seconds fills in that many seconds. The figures are always visible, and the bars can be run again.
+
+**Reason.** A reader who waits ten seconds more for one bar than for the other understands the result in a way that two still bars do not give.
+
+**Rejected.** Figures that count upwards, because a reader who looks at the wrong moment would read a false result.
+
+## Experience is drawn on one scale of years
+
+**Choice.** Positions, teaching, papers and degrees stand in one list, the latest first, each with a bar on the same scale of years. The bars come from the dates in the files.
+
+**Reason.** Several of them overlapped, and a list of dates hides that.
+
+**Rejected.** Separate sections for each kind, which split one period of time into four places. On a phone the bars are left out, because the dates alone are clearer at that width.
+
+## A clip grows into its project's page
+
+**Choice.** The browser's own transition between pages carries the chosen clip from Home into the project's page and back.
+
+**Reason.** The reader sees that the page belongs to the clip just chosen. It takes a few lines of style and no library, and a browser that lacks it shows an ordinary change of page.
+
+**Rejected.** A library for page transitions, which would have to be kept up to date and would take over the links.
 
 ## A project is one file
 
