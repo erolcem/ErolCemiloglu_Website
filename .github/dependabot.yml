@@ -1,0 +1,25 @@
+# On the first day of each month GitHub proposes updates as pull requests.
+# "Check the site" builds each one, so a green mark means that the site still builds and passes its own examination.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: monthly
+    # A release must be a week old, by which time a faulty one has usually been withdrawn.
+    cooldown:
+      default-days: 7
+    # Small updates arrive together. A major version can change how things work, so each has its own proposal.
+    groups:
+      small-updates:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
