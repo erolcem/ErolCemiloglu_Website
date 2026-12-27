@@ -1,0 +1,17 @@
+---
+import { getEntry, render } from 'astro:content';
+import Needs from '../components/Needs.astro';
+import WorkList from '../components/WorkList.astro';
+import { getWork } from '../content';
+import Base from '../layouts/Base.astro';
+
+const page = (await getEntry('pages', 'work'))!;
+const { Content } = await render(page);
+---
+
+<Base title="Work" description={page.data.description}>
+  <h1>Work</h1>
+  <WorkList entries={await getWork()} level="h2" />
+  <section class="prose smaller-work"><Content /></section>
+  <Needs items={page.data.needs} />
+</Base>
