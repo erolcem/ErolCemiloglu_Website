@@ -22,6 +22,6 @@ const profile = {
 <Base title="About" description={page.data.description}>
   <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(profile)} />
   <h1>About</h1>
-  <div class="prose"><Content /></div>
+  <div class="prose large"><Content /></div>
   <Needs items={page.data.needs} />
 </Base>

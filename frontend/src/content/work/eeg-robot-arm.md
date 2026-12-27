@@ -1,17 +1,15 @@
 ---
 title: Moving a robot arm with brain signals
-summary: An electroencephalography (EEG) headset reads the brain's electrical activity, and a neural network turns imagined movement into commands for a robot arm.
+summary: One streaming pipeline joins an electroencephalography (EEG) headset, a neural network and a robot arm. I managed the project and helped to engineer it.
 role: Project manager and engineer, with Monash DeepNeuron
 start: "2025-03"
 end: "2025-08"
-order: 1
+order: 2
 poster: ../../assets/media/eeg-robot-arm.jpg
-alt: A robot arm moves in a laboratory beside a plot of brain signals and a list of velocity commands
-caption: The arm moves in the laboratory while the signal is plotted at the top left and the velocity commands scroll past below.
+alt: A robot arm moves in a laboratory beside a frame of white pipes
+caption: The arm moves in the laboratory during a recording of October 2025.
 tools: [Python, PyTorch, Apache Kafka, Lab Streaming Layer, Docker, Emotiv headset, Universal Robots arm]
-links:
-  - label: Source code on GitHub
-    url: https://github.com/MonashDeepNeuron/Motorola-Dream-Machine
+repo: MonashDeepNeuron/Motorola-Dream-Machine
 stages:
   - name: Headset
     detail: An Emotiv headset records the EEG signal.
@@ -29,7 +27,8 @@ needs:
   - Why the team chose these parts, and one alternative that you rejected.
   - A measured result, such as the accuracy of the model or the delay from signal to movement.
   - Which parts you built yourself and which parts others built.
-  - Whether the recording, whose log is dated 8 October 2025, shows the EEG2Arm model in control. The project's dates end in August 2025.
+  - Whether the recording of 8 October 2025 shows the EEG2Arm model in control. The repository lists training on real data and the physical arm as undone.
+  - The month in which the project ended. The page says August 2025, and the last change to the code came in October.
 ---
 
 ## The problem

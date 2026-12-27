@@ -1,7 +1,7 @@
 ---
-import '@fontsource-variable/instrument-sans/wdth.css';
+import '@fontsource-variable/archivo/wght.css';
 import '../styles/global.css';
-import fontUrl from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wdth-normal.woff2?url';
+import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import defaultPreview from '../assets/preview.png';
@@ -50,7 +50,7 @@ const nav = [
     <meta property="og:image" content={new URL(image.src, Astro.site).href} />
     <meta property="og:image:alt" content={previewAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
@@ -73,7 +73,7 @@ const nav = [
     </header>
     <main id="main"><slot /></main>
     <footer>
-      <p>Based in Melbourne, Australia.</p>
+      <p>{site.name}, {site.role.toLowerCase()} in Melbourne</p>
       <Contact />
     </footer>
   </body>

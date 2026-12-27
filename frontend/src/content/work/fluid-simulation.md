@@ -1,6 +1,6 @@
 ---
 title: Simulating a fluid in real time
-summary: A fluid simulator written in C++ from the Navier-Stokes equations, which runs across several processor cores and draws the flow as it happens.
+summary: A simulator written in C++ from the Navier-Stokes equations. It divides the work among the processor's cores and draws the flow as it happens.
 role: Technical member and acting project manager, with Monash DeepNeuron
 start: "2023-11"
 end: "2024-08"
@@ -9,9 +9,8 @@ poster: ../../assets/media/fluid-simulation.jpg
 alt: Pale smoke curls and spreads across a dark square
 caption: A recording of the simulator. A bright source moves through the fluid, which carries the smoke away and folds it over.
 tools: [C++, OpenMP, SFML]
-links:
-  - label: Source code on GitHub
-    url: https://github.com/MonashDeepNeuron/FluidSim
+repo: MonashDeepNeuron/FluidSim
+language: C++
 needs:
   - The numerical method that you chose, and one that you rejected.
   - The size of the grid, the frame rate and the speed gained from OpenMP.

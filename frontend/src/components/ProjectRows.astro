@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import { pageFor, type Work } from '../content';
+import Links from './Links.astro';
+
+interface Props {
+  entries: Work[];
+  // Shows the still picture of each project that has one.
+  pictures?: boolean;
+  // The level of each title, which depends on the heading above the list.
+  level: 'h2' | 'h3';
+}
+const { entries, pictures = false, level: Heading } = Astro.props;
+---
+
+<ul class:list={['rows', { pictures }]}>
+  {
+    entries.map((entry) => {
+      const { title, summary, result, start, end, poster } = entry.data;
+      const page = pageFor(entry);
+      return (
+        <li>
+          <span class="quiet">{(end ?? start).slice(0, 4)}</span>
+          {pictures && <div>{poster && <Image src={poster} alt="" width={480} height={270} fit="cover" loading="lazy" />}</div>}
+          <div>
+            <Heading>{page ? <a href={page}>{title}</a> : title}</Heading>
+            <p>{summary}</p>
+          </div>
+          <div>
+            {result && <p class="result">{result}</p>}
+            <Links entry={entry} story={false} />
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>

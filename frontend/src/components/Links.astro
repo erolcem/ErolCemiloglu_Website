@@ -1,0 +1,35 @@
+---
+import { pageFor, repoFor, type Work } from '../content';
+
+interface Props {
+  entry: Work;
+  // Whether to lead to the project's own page, which that page itself does not need.
+  story?: boolean;
+}
+const { entry, story = true } = Astro.props;
+const { title, links } = entry.data;
+const page = pageFor(entry);
+const repo = repoFor(entry);
+const any = (story && page) || repo || links.length > 0;
+---
+
+{
+  any && (
+    <p class="links">
+      {story && page && (
+        <a href={page}>
+          Read the project<span class="visually-hidden">: {title}</span>
+        </a>
+      )}
+      {links.map(({ label, url }) => (
+        <a href={url}>{label}</a>
+      ))}
+      {repo && (
+        <a href={repo.url}>
+          Source code<span class="visually-hidden"> of {title}</span>
+        </a>
+      )}
+      {repo?.facts && <span class="quiet">{repo.facts}</span>}
+    </p>
+  )
+}

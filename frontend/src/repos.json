@@ -1,0 +1,22 @@
+{
+  "erolcem/construction-robotics-pipeline": {
+    "language": "Python",
+    "changed": "2025-07"
+  },
+  "MonashDeepNeuron/Motorola-Dream-Machine": {
+    "language": "Python",
+    "changed": "2025-10"
+  },
+  "MonashDeepNeuron/FluidSim": {
+    "language": "C",
+    "changed": "2025-08"
+  },
+  "erolcem/LLM_API": {
+    "language": "Python",
+    "changed": "2026-01"
+  },
+  "erolcem/Universal_robotics_controller": {
+    "language": "Python",
+    "changed": "2025-09"
+  }
+}
