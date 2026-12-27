@@ -3,7 +3,7 @@ title: A self-hosted language model
 summary: The model runs on a borrowed cloud graphics processor and answers a Python program on my own computer.
 start: "2025"
 end: "2025"
-order: 6
+order: 7
 poster: ../../assets/media/self-hosted-language-model.jpg
 alt: A terminal shows a conversation in which the model questions a student about operational amplifiers
 caption: The study program in its tutor mode. The model checks each answer and asks the next question, and the waiting time is shown as it was.
