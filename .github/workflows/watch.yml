@@ -1,0 +1,53 @@
+# Visits the live site every Monday and opens an issue if an address does not answer as it should.
+# GitHub stops scheduled runs in a public repository after 60 days without activity.
+# If that happens, the Actions page offers a button that starts them again.
+name: Watch the live site
+
+on:
+  schedule:
+    - cron: '17 21 * * 0' # Monday morning in Melbourne
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/watch.yml]
+
+permissions:
+  issues: write
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Visit both addresses
+        run: |
+          failed=0
+          # A visit also fails if the address has no valid certificate.
+          visit() { # address, expected status, expected destination
+            answer=$(curl --silent --show-error --output /dev/null --max-time 20 --retry 3 --retry-delay 20 --retry-all-errors \
+              --write-out '%{http_code} %{redirect_url}' "$1" 2>error.txt) || answer="no answer: $(tail -n 1 error.txt)"
+            if [ "$answer" = "$2 $3" ]; then
+              echo "$1 is well."
+            else
+              echo "- $1 gave \"$answer\" where \"$2 $3\" was expected." | tee -a problems.txt
+              failed=1
+            fi
+          }
+          visit https://erolcemiloglu.com/ 200 ''
+          visit https://erolcemiloglu.com/work 200 ''
+          visit https://www.erolcemiloglu.com/ 308 https://erolcemiloglu.com/
+          exit $failed
+
+      - name: Report the fault
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: The live site needs attention
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          { cat problems.txt || echo 'The visit itself failed.'; echo; echo "Details: $RUN"; } > body.txt
+          open=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file body.txt
+          else
+            gh issue create --title "$TITLE" --body-file body.txt --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi

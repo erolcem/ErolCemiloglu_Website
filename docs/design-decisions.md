@@ -142,6 +142,14 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 
 **Rejected.** Visitor statistics. They could be added later if a question arises that they would answer.
 
+## Upkeep comes as proposals
+
+**Choice.** The site builds on Node 24. Each month GitHub proposes updates of the parts that the build uses, and every proposal is built and examined before it can be accepted. Each week a visit to both addresses, with and without `www`, opens an issue if one of them fails.
+
+**Reason.** The published pages do not wear out, but the tools that build them do. A host stops accepting an old version of Node some time after its support ends, and the next edit would then fail to publish. Support for Node 24 ends in April 2028, so the version in `package.json` and `check.yml` must be raised before then.
+
+**Rejected.** Accepting updates automatically, because a page can pass the examination and still look wrong. An outside monitoring service, because it would be one more account to keep.
+
 ## Everything on a page can be edited
 
 **Choice.** Every sentence that is about Erol stands in a file under `src/content/`, and the form offers all of them. Only the labels of the layout, such as "When" and "Built with", remain in the code.
