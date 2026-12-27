@@ -7,6 +7,7 @@ order: 7
 poster: ../../assets/media/self-hosted-language-model.jpg
 alt: A terminal shows a conversation in which the model questions a student about operational amplifiers
 caption: The study program in its tutor mode. The model checks each answer and asks the next question, and the waiting time is shown as it was.
+video: ../../assets/media/self-hosted-language-model.mp4
 tools: [Python, Ollama, Qwen 2.5, Google Colab, ngrok]
 repo: erolcem/LLM_API
 needs:

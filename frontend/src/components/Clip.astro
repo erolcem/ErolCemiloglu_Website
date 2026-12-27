@@ -4,7 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import { videoFor } from '../content';
 
 interface Props {
-  entry: CollectionEntry<'work' | 'experience'>;
+  entry: CollectionEntry<'work' | 'experience' | 'posts'>;
   // Set for the first picture on a page, which should load at once.
   eager?: boolean;
   // Set in the viewer, where a still picture is fetched only once its project is chosen.
@@ -13,7 +13,7 @@ interface Props {
 const { entry, eager = false, deferred = false } = Astro.props;
 const { poster, alt = '' } = entry.data;
 if (!poster) throw new Error(`${entry.id} has no picture.`);
-const video = videoFor(entry.id);
+const video = videoFor(entry);
 const still = await getImage({ src: poster, width: Math.min(1600, poster.width), format: 'webp' });
 ---
 

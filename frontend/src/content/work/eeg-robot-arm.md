@@ -8,6 +8,7 @@ order: 2
 poster: ../../assets/media/eeg-robot-arm.jpg
 alt: A robot arm moves in a laboratory beside a frame of white pipes
 caption: The robot arm moves in the laboratory in October 2025. The recording shows its motion and does not show what commanded it.
+video: ../../assets/media/eeg-robot-arm.mp4
 tools: [Python, PyTorch, Apache Kafka, Lab Streaming Layer, Docker, Emotiv headset, Universal Robots arm]
 repo: MonashDeepNeuron/Motorola-Dream-Machine
 stages:

@@ -5,6 +5,7 @@ import Clip from '../../components/Clip.astro';
 import Links from '../../components/Links.astro';
 import Measure from '../../components/Measure.astro';
 import Needs from '../../components/Needs.astro';
+import Prose from '../../components/Prose.astro';
 import Stages from '../../components/Stages.astro';
 import { getWork, pageFor, period, type Work } from '../../content';
 import Base from '../../layouts/Base.astro';
@@ -53,7 +54,7 @@ const { Content } = await render(entry);
       <div><dt>When</dt><dd>{period(data.start, data.end)}</dd></div>
       {data.tools.length > 0 && <div><dt>Built with</dt><dd>{data.tools.join(', ')}</dd></div>}
     </dl>
-    <div class="prose sections"><Content /></div>
+    <Prose class="sections"><Content /></Prose>
   </article>
 
   {

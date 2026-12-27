@@ -28,8 +28,8 @@ const bar = ({ start, end }: { start: string; end?: string }) => {
 };
 ---
 
-<Base title="Experience" description={page.data.description}>
-  <h1>Experience</h1>
+<Base title={page.data.title} description={page.data.description}>
+  <h1>{page.data.title}</h1>
   <Needs items={page.data.needs} />
   <div class="years" aria-hidden="true">{years.map((year) => <span>{year}</span>)}</div>
   <ol class="life">

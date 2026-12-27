@@ -7,6 +7,7 @@ order: 4
 poster: ../../assets/media/ar4-robot-arm.jpg
 alt: A metal robot arm stands on a wooden board beside its wiring and a laptop that shows the control program
 caption: The arm moves on the bench in February 2026.
+video: ../../assets/media/ar4-robot-arm.mp4
 links:
   - label: The AR4 design
     url: https://www.anninrobotics.com

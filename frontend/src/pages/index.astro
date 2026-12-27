@@ -4,7 +4,6 @@ import Needs from '../components/Needs.astro';
 import Viewer from '../components/Viewer.astro';
 import { getWork } from '../content';
 import Base from '../layouts/Base.astro';
-import { site } from '../site';
 
 const page = (await getEntry('pages', 'home'))!;
 const { Content } = await render(page);
@@ -13,7 +12,7 @@ const { Content } = await render(page);
 <Base description={page.data.description}>
   <Viewer entries={await getWork()}>
     <div class="statement">
-      <h1>{page.data.headline ?? site.role}</h1>{' '}
+      <h1>{page.data.title}</h1>{' '}
       <Content />
     </div>
     <Needs items={page.data.needs} />

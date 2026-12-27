@@ -544,6 +544,46 @@ figcaption {
   margin-top: 0;
 }
 
+.prose figure {
+  max-width: 60rem;
+  margin-block: 2rem;
+}
+
+.prose figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.prose :is(ul, ol) {
+  max-width: 65ch;
+  margin-bottom: 1rem;
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose pre {
+  overflow-x: auto;
+  max-width: 60rem;
+  margin-block: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.token:is(.comment, .punctuation, .operator) {
+  color: var(--quiet);
+}
+
+.token:is(.keyword, .directive) {
+  font-weight: 700;
+}
+
 .prose.large {
   max-width: 40ch;
   margin-bottom: 2rem;
@@ -740,6 +780,14 @@ th {
 
   .rows.pictures li {
     grid-template-columns: 4em 15rem 1.4fr 1fr;
+  }
+
+  .rows.posts li {
+    grid-template-columns: 11em 1fr;
+  }
+
+  .rows.posts.pictures li {
+    grid-template-columns: 11em 15rem 1fr;
   }
 
   .open.pictured,

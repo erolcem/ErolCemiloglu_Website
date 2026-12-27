@@ -1,10 +1,16 @@
-export const site = {
-  name: 'Erol Cemiloglu',
-  role: 'Robotics and systems engineer',
-  github: 'https://github.com/erolcem',
-  linkedin: 'https://www.linkedin.com/in/erol-cemiloglu-c11134',
-  // While either of these is null, no page mentions it. Erol chose this address for the site.
-  email: 'erolc@outlook.com.au' as string | null,
-  // Put the file in public/ and write its address here, such as '/erol-cemiloglu-cv.pdf'.
-  cv: null as string | null,
-};
+import { z } from 'astro/zod';
+import details from './content/site.json';
+
+// Facts that appear on every page. They live in src/content/site.json, where the form can edit them.
+export const site = z
+  .strictObject({
+    name: z.string().min(1),
+    role: z.string().min(1),
+    place: z.string().min(1),
+    github: z.url({ protocol: /^https$/ }),
+    linkedin: z.url({ protocol: /^https$/ }),
+    // While either of these is missing, no page mentions it.
+    email: z.email().optional(),
+    cv: z.string().regex(/^\/[^/]+\.pdf$/, 'Name a PDF file in public/, such as /cv.pdf.').optional(),
+  })
+  .parse(details);

@@ -1,0 +1,13 @@
+---
+// A text from src/content, whose pictures and videos src/markdown.mjs has prepared.
+interface Props {
+  class?: string;
+}
+const { class: more } = Astro.props;
+---
+
+<div class:list={['prose', more]}><slot /></div>
+
+<script>
+  import '../scripts/ambient.ts';
+</script>

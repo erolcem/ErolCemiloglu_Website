@@ -100,6 +100,24 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 
 **Rejected.** A separate list of smaller pieces, which is where they were at first, because each would have had to be rewritten to be promoted.
 
+## The form writes the same files
+
+**Choice.** The form at `/admin` is [Sveltia CMS](https://sveltiacms.app), built from its package and served by this site. It runs in the editor's browser and writes to GitHub with a token that its owner creates for this repository alone. Every change is a pull request first.
+
+**Reason.** Adding a project becomes as easy as with a database, yet no server is added that could fail, and no other company can write to the repository. A pull request means that a change is checked before anybody sees it.
+
+**Cost.** The token stays in the browser of each device that is used, so a lost device means revoking it on GitHub. The page `/admin` also needs looser style rules than the rest, which is why `vercel.json` gives it a policy of its own.
+
+**Rejected.** Pages CMS, because it needs either a server and a database here or a company with write access. A database, because the pages would then depend on it.
+
+## Recordings are cleaned before they leave the device
+
+**Choice.** `admin/video.ts` makes a chosen video small, silent and free of hidden data before the form receives it. The build refuses a picture or a video that still holds such data.
+
+**Reason.** A phone writes the place of recording into the file. A public repository keeps everything that ever enters it, so cleaning a file during the build would come too late.
+
+**Rejected.** A video service, because it would place another company between the site and its readers.
+
 ## Repository facts are read when the site is built
 
 **Choice.** `scripts/repos.mjs` asks GitHub for the language and the last change of each repository. The answers are kept in `src/repos.json`, and the stored values stand if GitHub does not answer. A repository that visitors cannot open loses its link.
@@ -124,6 +142,18 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 
 **Rejected.** Visitor statistics. They could be added later if a question arises that they would answer.
 
-## What waits
+## Everything on a page can be edited
 
-A section for notes should appear once three notes exist, because one old entry makes a site look abandoned.
+**Choice.** Every sentence that is about Erol stands in a file under `src/content/`, and the form offers all of them. Only the labels of the layout, such as "When" and "Built with", remain in the code.
+
+**Reason.** Improving a sentence should never require a programmer.
+
+**Rejected.** Pages assembled freely from blocks in the form, because the layout would then depend on every edit.
+
+## The blog appears with its first post
+
+**Choice.** A post is a file with a title, a summary, a date and a text that may hold pictures, short silent clips, tables and code. The list, and its name in the menu, exist once a post is published.
+
+**Reason.** An empty section makes a site look abandoned.
+
+**Rejected.** Comments, tags and counts of readers, because each needs either a server or upkeep, and a few posts gain nothing from them.
