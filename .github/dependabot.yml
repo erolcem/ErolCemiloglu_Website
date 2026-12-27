@@ -13,6 +13,11 @@ updates:
     groups:
       small-updates:
         update-types: [minor, patch]
+    # The checker for Astro pages, @astrojs/check, accepts TypeScript 5 and 6 only, so version 7 cannot be installed beside it.
+    # Remove these lines once `npm view @astrojs/check peerDependencies` names version 7.
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
