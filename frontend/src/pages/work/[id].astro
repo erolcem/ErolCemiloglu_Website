@@ -33,7 +33,7 @@ const { Content } = await render(entry);
 
     {
       data.poster && (
-        <figure class:list={['main-clip', { square: data.poster.width === data.poster.height }]}>
+        <figure class:list={['main-clip', { narrow: data.poster.width < 800 }]}>
           <Clip entry={entry} eager />
           <figcaption>{data.caption}</figcaption>
         </figure>
