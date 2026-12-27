@@ -1,0 +1,21 @@
+---
+import type { Work } from '../content';
+
+interface Props {
+  stages: Work['data']['stages'];
+}
+const { stages } = Astro.props;
+---
+
+{
+  stages.length > 0 && (
+    <ol class="stages">
+      {stages.map(({ name, detail }) => (
+        <li>
+          <strong>{name}</strong>
+          <span>{detail}</span>
+        </li>
+      ))}
+    </ol>
+  )
+}

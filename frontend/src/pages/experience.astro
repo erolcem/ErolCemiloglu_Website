@@ -1,0 +1,38 @@
+---
+import { getEntry, render } from 'astro:content';
+import Needs from '../components/Needs.astro';
+import { getExperience, period } from '../content';
+import Base from '../layouts/Base.astro';
+
+const page = (await getEntry('pages', 'experience'))!;
+const entries = await Promise.all(
+  (await getExperience()).map(async (entry) => ({ data: entry.data, Content: (await render(entry)).Content })),
+);
+const sections = (['Positions', 'Teaching', 'Publications', 'Education'] as const)
+  .map((name) => ({ name, entries: entries.filter(({ data }) => data.section === name) }))
+  .filter(({ entries }) => entries.length > 0);
+---
+
+<Base title="Experience" description={page.data.description}>
+  <h1>Experience</h1>
+  <Needs items={page.data.needs} />
+  {
+    sections.map(({ name, entries }) => (
+      <section class="experience">
+        <h2>{name}</h2>
+        <ul>
+          {entries.map(({ data, Content }) => (
+            <li>
+              <h3>{data.title}</h3>
+              <p class="quiet">
+                {data.website ? <a href={data.website}>{data.organisation}</a> : data.organisation}. {period(data.start, data.end)}.
+              </p>
+              <Content />
+              <Needs items={data.needs} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>

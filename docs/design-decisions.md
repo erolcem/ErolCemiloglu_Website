@@ -1,0 +1,103 @@
+# Design decisions
+
+Each entry gives the choice, the reason for it and what was rejected. All of them are open to change.
+
+## The site is made of plain files
+
+**Choice.** Astro turns Markdown files into HTML when the site is built. The host only serves the files.
+
+**Reason.** The pages are meant to last ten years. A plain file needs no upkeep, any host can serve it, and there is nothing behind it to attack. The former pages read a database on a free plan, which pauses when it is not used.
+
+**Rejected.** Next.js can also export plain pages, but it brings the machinery of a full application. A hosted site builder would keep the writing in a form that is hard to take elsewhere.
+
+## The site stays in this repository
+
+**Choice.** The new site replaces the old one in `frontend/`, and `vercel.json` tells the host that it is now an Astro site.
+
+**Reason.** The repository is already connected to the host and the domain, so merging one pull request makes the change and reverting it undoes the change.
+
+**Rejected.** A fresh repository would be smaller, because this one's history holds about 270 MB of old media. It can still be made later, since the site is a folder of files. Rewriting this history was rejected because it would break every existing copy.
+
+## Every project answers the same questions
+
+**Choice.** A project page gives the problem, the author's own part, what governed the design and what resulted. The facts stand in a fixed place beside the text.
+
+**Reason.** A reader who opens a portfolio wants to know what one person did and how well it worked. Fixed questions also make a gap obvious to the writer.
+
+**Rejected.** The former page of cards mixed jobs, degrees and projects, so each looked like the others. The page of skills is gone as well, because a tool is more convincing beside the work that used it.
+
+## A gap is visible to the writer and invisible to the reader
+
+**Choice.** Each file can list what it still `needs`. The notes appear in yellow while the site is being written, and the published pages leave them out.
+
+**Reason.** The former site published "TBA". Here a missing fact cannot reach a reader by accident, because `scripts/check.mjs` searches the finished pages for the notes and refuses the build if it finds one.
+
+**Rejected.** Placeholder text, and a list of gaps kept in a separate document that would fall out of date.
+
+## The build checks itself
+
+**Choice.** The build fails on a broken internal link, a missing title or description, an undescribed picture, unfinished text, a trace of a key, an inline script or a file over 3 MB.
+
+**Reason.** When a build fails, the host keeps the previous version online. A mistake therefore costs a delay and never a broken page.
+
+**Rejected.** Checking links to other sites in the build, because a fault on somebody else's server would then block a correct change here.
+
+## Video plays quietly and can be stopped
+
+**Choice.** On Home, a clip plays without sound while it is in view and has a pause button. On a project's own page the reader starts it. Readers who have asked their device for less motion see a still picture.
+
+**Reason.** Moving machines are the best evidence on the site, but motion that cannot be stopped makes a page hard to read for some people. Each clip is under 1 MB, and one is fetched only when it is about to play.
+
+**Rejected.** Animated GIFs, which cannot be paused and are several times larger, and an embedded player, which would let another company follow the readers.
+
+## The page is black and the footage carries the colour
+
+**Choice.** Every page is black, with white and grey text in one typeface, Archivo, which is stored with the site. Lines, buttons and diagrams have no colour of their own.
+
+**Reason.** The recordings of machines are the only colour on the page, so the eye goes to the work. One typeface served from the same address loads quickly and tells no third party who is reading.
+
+**Rejected.** A light setting beside the dark one, because the footage was judged against black. Three earlier Home pages with hand-made opening pictures were also rejected: a picture made for one page has to be made again when the work changes, whereas this design is drawn from the content.
+
+## Home leads with evidence
+
+**Choice.** The first three projects that have a picture each receive a large place, where the footage stands beside whatever proof the project has. A measured result is drawn as bars to scale, and a system is drawn as its stages. Up to six more projects follow as rows, and Work lists all of them.
+
+**Reason.** A visitor can judge a result in a moment, and a claim without one is easy to pass over. The arrangement was tested with thirty projects and keeps its shape, because only the list grows.
+
+**Rejected.** An index in which every project is one line, because it hides the results until a visitor chooses. A wall of footage, because it shows that something moved but not how well it worked.
+
+## A project is one file
+
+**Choice.** A project needs a title, a summary, a date and a position. A picture, a result, a measurement, stages, a repository and a text are each optional, and the pages arrange themselves by what is there.
+
+**Reason.** A small project can be added in a minute, and it can grow into a large one without moving.
+
+**Rejected.** A separate list of smaller pieces, which is where they were at first, because each would have had to be rewritten to be promoted.
+
+## Repository facts are read when the site is built
+
+**Choice.** `scripts/repos.mjs` asks GitHub for the language and the last change of each repository. The answers are kept in `src/repos.json`, and the stored values stand if GitHub does not answer. A repository that visitors cannot open loses its link.
+
+**Reason.** The facts stay true without anybody typing them, and no reader's browser has to call GitHub.
+
+**Rejected.** Counts of stars and graphs of activity, because neither says whether the work was good.
+
+## Addresses are permanent
+
+**Choice.** A project's address is the name of its file. The old addresses `/projects`, `/skills`, `/contact` and the two linked documents redirect to their successors.
+
+**Reason.** Most pages that disappear from the web do so because an address changed within a site that still works.
+
+**Rejected.** Dates or categories in addresses, because both tend to change.
+
+## Strict browser rules
+
+**Choice.** The content security policy in `vercel.json` allows scripts, styles, pictures and fonts from this site alone. There are no cookies and no visitor statistics.
+
+**Reason.** The site needs nothing from elsewhere, so forbidding it costs nothing and closes the usual ways of injecting code.
+
+**Rejected.** Visitor statistics. They could be added later if a question arises that they would answer.
+
+## What waits
+
+A section for notes should appear once three notes exist, because one old entry makes a site look abandoned.
