@@ -3,7 +3,6 @@ description: Erol Cemiloglu is a robotics and systems engineer in Melbourne who 
 headline: I am a robotics and systems engineer in Melbourne.
 needs:
   - One sentence, in your own words, on what you are working towards.
-  - Your email address, which goes in src/site.ts.
   - Your CV as a PDF file, which goes in public/ and is named in src/site.ts.
 ---
 
