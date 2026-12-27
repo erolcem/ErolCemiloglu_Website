@@ -16,7 +16,7 @@ Every text is a Markdown file under `src/content/`. Edit the file on GitHub or o
 ## To add a project
 
 1. Make a file in `src/content/work/` with a short name. The name becomes the permanent address, so `robot-gripper.md` appears at `/work/robot-gripper`.
-2. Begin with the four fields that every project needs. It then appears as a row:
+2. Begin with the four fields that every project needs. It then appears by name on Home and as a row on Work:
 
    ```yaml
    ---
@@ -32,14 +32,14 @@ Every text is a Markdown file under `src/content/`. Edit the file on GitHub or o
    | Field | What it does |
    | --- | --- |
    | `result` | States the outcome in a few words. |
-   | `measure` | Draws a measured result as bars to scale. `voice-controlled-handover.md` has an example. |
+   | `measure` | Draws a measured result as bars to scale. Where the unit is `s` and no value is over 60, each bar fills in the time that it measures. `voice-controlled-handover.md` has an example. |
    | `stages` | Draws the parts of a system in order. |
    | `repo` | Links a public repository on GitHub, written as `owner/name`, with its language and last change. |
    | `poster`, `alt`, `caption` | Show a picture from `src/assets/media/`. A video there with the same name as the project, such as `robot-gripper.mp4`, is used automatically. Keep it under 3 MB. |
 
 4. Write below the second `---` to give the project a page of its own. Answer the same questions as the others: the problem, what you did, what governed the design, what you rejected and what resulted.
 
-The first three projects by `order` that have a picture are the large ones on Home.
+Home names every project by `order` and opens with the first. The screen beside the names shows a project's picture, or its `result` or the name of its repository if it has none.
 
 A project marked `draft: true` stays off the site. This repository is public, however, so anybody can read a draft here. Nothing confidential belongs in it.
 

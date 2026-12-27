@@ -19,7 +19,7 @@ const undescribed = 'A picture needs `alt` and `caption` as well.';
 const work = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/work' }),
   // A project needs only a title, a summary, a date and an order. It gets a page of its own
-  // once there is text below the front matter, and a place among the large ones once it has a picture.
+  // once there is text below the front matter, and fills the viewer on Home once it has a picture.
   schema: ({ image }) =>
     z
       .object({
@@ -28,7 +28,7 @@ const work = defineCollection({
         summary: z.string().max(200),
         start: month,
         end: month.optional(),
-        // Position in the lists, from 1. The first three with a picture are large on the home page.
+        // Position in the lists, from 1. The first is the one that Home shows when it opens.
         order: z.number(),
         role: z.string().optional(),
         ...picture(image),

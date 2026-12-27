@@ -9,37 +9,53 @@ const page = (await getEntry('pages', 'experience'))!;
 const entries = await Promise.all(
   (await getExperience()).map(async (entry) => ({ entry, data: entry.data, Content: (await render(entry)).Content })),
 );
-const sections = (['Positions', 'Teaching', 'Publications', 'Education'] as const)
-  .map((name) => ({ name, entries: entries.filter(({ data }) => data.section === name) }))
-  .filter(({ entries }) => entries.length > 0);
+
+// Every entry is drawn on one scale of years, so that a reader sees which of them overlapped.
+const today = new Date();
+const now = today.getUTCFullYear() + (today.getUTCMonth() + 1) / 12;
+function moment(value: string, end = false) {
+  const [year, month] = value.split('-').map(Number);
+  if (!month) return year + (end ? 1 : 0);
+  return year + (month - (end ? 0 : 1)) / 12;
+}
+const first = Math.floor(Math.min(...entries.map(({ data }) => moment(data.start))));
+const last = Math.ceil(now);
+const years = Array.from({ length: last - first }, (_, index) => first + index);
+const place = (value: number) => ((value - first) / (last - first)) * 100;
+const bar = ({ start, end }: { start: string; end?: string }) => {
+  const x = place(moment(start));
+  return { x, width: Math.max(1, place(end ? moment(end, true) : now) - x) };
+};
 ---
 
 <Base title="Experience" description={page.data.description}>
   <h1>Experience</h1>
   <Needs items={page.data.needs} />
-  {
-    sections.map(({ name, entries }) => (
-      <section class="experience">
-        <h2>{name}</h2>
-        <ul>
-          {entries.map(({ entry, data, Content }) => (
-            <li>
-              <h3>{data.title}</h3>
-              <p class="quiet">
-                {data.website ? <a href={data.website}>{data.organisation}</a> : data.organisation}. {period(data.start, data.end)}.
-              </p>
-              <Content />
-              {data.poster && (
-                <figure>
-                  <Clip entry={entry} ambient />
-                  <figcaption>{data.caption}</figcaption>
-                </figure>
-              )}
-              <Needs items={data.needs} />
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
+  <div class="years" aria-hidden="true">{years.map((year) => <span>{year}</span>)}</div>
+  <ol class="life">
+    {
+      entries.map(({ entry, data, Content }) => (
+        <li>
+          <div>
+            <h2>{data.title}</h2>
+            <p class="quiet">{data.website ? <a href={data.website}>{data.organisation}</a> : data.organisation}</p>
+            <p class="quiet">{period(data.start, data.end)}</p>
+            <Content />
+            <Needs items={data.needs} />
+          </div>
+          <div class="when">
+            <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true">
+              <rect {...bar(data)} height="1" />
+            </svg>
+            {data.poster && (
+              <figure>
+                <Clip entry={entry} />
+                <figcaption>{data.caption}</figcaption>
+              </figure>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
 </Base>
