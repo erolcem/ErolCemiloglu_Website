@@ -1,0 +1,15 @@
+---
+import { getEntry } from 'astro:content';
+import Needs from '../components/Needs.astro';
+import ProjectRows from '../components/ProjectRows.astro';
+import { getWork } from '../content';
+import Base from '../layouts/Base.astro';
+
+const page = (await getEntry('pages', 'work'))!;
+---
+
+<Base title="Work" description={page.data.description}>
+  <h1>Work</h1>
+  <ProjectRows entries={await getWork()} pictures level="h2" />
+  <Needs items={page.data.needs} />
+</Base>
