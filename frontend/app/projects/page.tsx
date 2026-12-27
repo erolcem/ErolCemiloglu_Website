@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { createClient } from '@supabase/supabase-js'
+import { createPublicClient } from '@/lib/supabase'
 
 // ISR: rebuild this page in the background every 60 seconds after a visit.
 // On Vercel the page is always served from cache — zero cold starts.
@@ -26,17 +26,18 @@ const parseTechStack = (stack: unknown): string[] => {
 }
 
 export default async function ProjectsPage() {
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  )
+  const supabase = createPublicClient()
 
-  const { data: projects } = await supabase
+  const { data: projects, error } = await supabase
     .from('projects')
     .select('*')
     .eq('is_public', true)
     .order('custom_order', { ascending: false, nullsFirst: false })
     .order('id', { ascending: false })
+
+  // Throwing keeps the last good copy of the page online; rendering would
+  // replace it with an empty one.
+  if (error) throw new Error(`Could not read projects: ${error.message}`)
 
   return (
     <main className="min-h-screen bg-black text-white p-8 pt-24">
