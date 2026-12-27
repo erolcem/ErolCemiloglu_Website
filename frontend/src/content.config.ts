@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, type ImageFunction } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -6,6 +6,15 @@ const month = z.string().regex(/^\d{4}(-\d{2})?$/, 'Write a year, or a year and 
 
 // What only Erol can supply. `npm run dev` shows these; the published pages never do.
 const needs = z.array(z.string()).default([]);
+
+// A still picture with its words. A video of the same name beside it is used if there is one.
+const picture = (image: ImageFunction) => ({
+  poster: image().optional(),
+  alt: z.string().optional(),
+  caption: z.string().optional(),
+});
+const described = (data: { poster?: unknown; alt?: string; caption?: string }) => !data.poster || !!(data.alt && data.caption);
+const undescribed = 'A picture needs `alt` and `caption` as well.';
 
 const work = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/work' }),
@@ -22,10 +31,7 @@ const work = defineCollection({
         // Position in the lists, from 1. The first three with a picture are large on the home page.
         order: z.number(),
         role: z.string().optional(),
-        // The still picture. A video of the same name beside it is used if there is one.
-        poster: image().optional(),
-        alt: z.string().optional(),
-        caption: z.string().optional(),
+        ...picture(image),
         // What came of it, in a few words, such as "Won the hackathon".
         result: z.string().max(60).optional(),
         // A measured result, drawn as bars. `basis` says what the measurement rests on.
@@ -49,22 +55,26 @@ const work = defineCollection({
         draft: z.boolean().default(false),
         needs,
       })
-      .refine((data) => !data.poster || (data.alt && data.caption), 'A picture needs `alt` and `caption` as well.'),
+      .refine(described, undescribed),
 });
 
 const experience = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/experience' }),
-  schema: z.object({
-    title: z.string(),
-    organisation: z.string(),
-    /** The organisation's own home page. Its name then links there. */
-    website: z.url({ protocol: /^https$/ }).optional(),
-    section: z.enum(['Positions', 'Teaching', 'Publications', 'Education']),
-    start: month,
-    end: month.optional(),
-    draft: z.boolean().default(false),
-    needs,
-  }),
+  schema: ({ image }) =>
+    z
+      .object({
+        title: z.string(),
+        organisation: z.string(),
+        // The organisation's own home page. Its name then links there.
+        website: z.url({ protocol: /^https$/ }).optional(),
+        section: z.enum(['Positions', 'Teaching', 'Publications', 'Education']),
+        start: month,
+        end: month.optional(),
+        ...picture(image),
+        draft: z.boolean().default(false),
+        needs,
+      })
+      .refine(described, undescribed),
 });
 
 const pages = defineCollection({

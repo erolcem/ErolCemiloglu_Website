@@ -4,7 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import { videoFor } from '../content';
 
 interface Props {
-  entry: CollectionEntry<'work'>;
+  entry: CollectionEntry<'work' | 'experience'>;
   // An ambient clip plays by itself while it is in view. The others wait for the reader.
   ambient?: boolean;
   // Set for the first picture on a page, which should load at once.

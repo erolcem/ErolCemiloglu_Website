@@ -399,7 +399,13 @@ footer .contact a {
   margin-top: clamp(2rem, 4vw, 3.5rem);
 }
 
-.main-clip.square {
+.experience figure {
+  max-width: 44rem;
+  margin-block: 1.25rem 0.5rem;
+}
+
+/* A small recording is not stretched, so that it stays sharp. */
+.main-clip.narrow {
   max-width: 44rem;
 }
 

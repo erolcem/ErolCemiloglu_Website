@@ -9,7 +9,7 @@ Every text is a Markdown file under `src/content/`. Edit the file on GitHub or o
 | To change | Edit |
 | --- | --- |
 | A project | `src/content/work/` |
-| A position, a degree, some teaching or a paper, with `website` if the organisation's name should link to its home page | `src/content/experience/` |
+| A position, a degree, some teaching or a paper, with `website` if the organisation's name should link to its home page, and a picture or a video as for a project | `src/content/experience/` |
 | The opening of Home, the text of About | `src/content/pages/` |
 | Your email address, CV, GitHub and LinkedIn | `src/site.ts` |
 

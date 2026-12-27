@@ -1,12 +1,13 @@
 ---
 import { getEntry, render } from 'astro:content';
+import Clip from '../components/Clip.astro';
 import Needs from '../components/Needs.astro';
 import { getExperience, period } from '../content';
 import Base from '../layouts/Base.astro';
 
 const page = (await getEntry('pages', 'experience'))!;
 const entries = await Promise.all(
-  (await getExperience()).map(async (entry) => ({ data: entry.data, Content: (await render(entry)).Content })),
+  (await getExperience()).map(async (entry) => ({ entry, data: entry.data, Content: (await render(entry)).Content })),
 );
 const sections = (['Positions', 'Teaching', 'Publications', 'Education'] as const)
   .map((name) => ({ name, entries: entries.filter(({ data }) => data.section === name) }))
@@ -21,13 +22,19 @@ const sections = (['Positions', 'Teaching', 'Publications', 'Education'] as cons
       <section class="experience">
         <h2>{name}</h2>
         <ul>
-          {entries.map(({ data, Content }) => (
+          {entries.map(({ entry, data, Content }) => (
             <li>
               <h3>{data.title}</h3>
               <p class="quiet">
                 {data.website ? <a href={data.website}>{data.organisation}</a> : data.organisation}. {period(data.start, data.end)}.
               </p>
               <Content />
+              {data.poster && (
+                <figure>
+                  <Clip entry={entry} ambient />
+                  <figcaption>{data.caption}</figcaption>
+                </figure>
+              )}
               <Needs items={data.needs} />
             </li>
           ))}
