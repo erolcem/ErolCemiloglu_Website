@@ -45,6 +45,10 @@ const work = defineCollection({
             values: z.array(z.object({ label: z.string(), value: z.number().positive() })).min(2),
           })
           .optional(),
+        // Three parts of the project's page, in plain paragraphs. Each appears, under its own heading, once it is written.
+        part: z.string().optional(),
+        outcome: z.string().optional(),
+        trouble: z.string().optional(),
         // The stages of the system in order, drawn as a diagram.
         stages: z.array(z.object({ name: z.string(), detail: z.string() })).default([]),
         tools: z.array(z.string()).default([]),
@@ -85,7 +89,10 @@ const posts = defineCollection({
     z
       .object({
         title: z.string(),
-        summary: z.string().max(200),
+        // Without one, the first words of the text serve.
+        summary: z.string().max(200).optional(),
+        // The project that the post is about, by the name of its file. Each then links to the other.
+        project: z.string().optional(),
         date: z.coerce.date(),
         ...picture(image),
         draft: z.boolean().default(false),

@@ -533,6 +533,14 @@ figcaption {
   max-width: 65ch;
 }
 
+.prose :is(p, li, h2, h3, figcaption) {
+  overflow-wrap: anywhere;
+}
+
+.wide {
+  overflow-x: auto;
+}
+
 .prose h2 {
   font-size: 1.625rem;
   line-height: 1.2;

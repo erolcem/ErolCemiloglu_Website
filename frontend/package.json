@@ -10,9 +10,11 @@
     "build": "node scripts/repos.mjs && astro check && astro build && vite build admin && node scripts/prune.mjs && node scripts/check.mjs",
     "preview": "astro preview",
     "admin": "vite admin",
+    "av1": "node scripts/av1.mjs",
     "needs": "node scripts/needs.mjs"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/host-grotesk": "^6.0.0",
     "@sveltia/cms": "5.25.0",

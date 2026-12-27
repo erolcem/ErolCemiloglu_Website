@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
-import { captions, videos } from './src/markdown.mjs';
+import { captions, scrolling, videos } from './src/markdown.mjs';
 
 export default defineConfig({
   site: 'https://erolcemiloglu.com',
@@ -12,6 +12,6 @@ export default defineConfig({
   // content security policy would refuse to run them.
   vite: { build: { assetsInlineLimit: 0 } },
   // Prism marks code with classes. The alternative writes styles into the page, which the policy refuses.
-  markdown: { syntaxHighlight: 'prism', processor: satteri({ mdastPlugins: [videos], hastPlugins: [captions] }) },
+  markdown: { syntaxHighlight: 'prism', processor: satteri({ mdastPlugins: [videos], hastPlugins: [captions, scrolling] }) },
   integrations: [sitemap()],
 });

@@ -173,3 +173,27 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 **Reason.** A phone suspends hidden tabs. A suspended tab that still held the database kept every other tab waiting, and the form stopped with "Timed out opening the database".
 
 **Rejected.** Asking for one tab only, because the next forgotten tab would bring the error back.
+
+## A place for one's own part and for what went wrong
+
+**Choice.** A project may state three things below its text, each under its own heading: what Erol did, what resulted and what went wrong. A heading appears only once its words are written.
+
+**Reason.** Several projects are the work of a team, and a reader cannot otherwise tell whose work is whose. An admitted failure also makes the claims beside it easier to believe.
+
+**Rejected.** Headings that stand empty until they are filled, because they would show visitors what is missing.
+
+## A feed, and posts tied to projects
+
+**Choice.** The blog has a feed. A post may name one project, and the two pages then link to each other.
+
+**Reason.** A feed lets somebody follow the blog without giving an address. A finished project can go on gaining evidence through later posts.
+
+**Rejected.** A newsletter, because it would mean keeping other people's addresses.
+
+## Smaller copies of the videos
+
+**Choice.** A video may have a second copy in the AV1 format, which `npm run av1` makes. It is kept only if it is at least 15 per cent smaller and nearly identical. A browser that cannot play it takes the plain video.
+
+**Reason.** Four of the first seven videos lose between 40 and 70 per cent of their size, so that readers on a phone load less.
+
+**Rejected.** Making the copies whenever the site is built, because the host has no program for it. A video added by the form therefore appears without a copy at first, and loses nothing else by it.

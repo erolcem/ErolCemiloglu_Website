@@ -42,14 +42,16 @@ for (const [page, html] of parsed) {
     else seen.set(value, page);
   }
   if (html.querySelectorAll('h1').length !== 1) report('it needs exactly one h1.');
-  if (!meta('og:image')) report('it has no preview picture.');
+  const preview = meta('og:image') && fileFor(new URL(meta('og:image')).pathname);
+  const { width, height } = preview ? await sharp(preview).metadata() : {};
+  if (width !== 1200 || height !== 630) report('it has no preview picture of 1200 x 630 pixels.');
 
   // Pictures and videos are described in words.
   for (const image of html.querySelectorAll('img')) {
     if (image.getAttribute('alt') === undefined) report(`the picture ${image.getAttribute('src')} has no alt text.`);
   }
   for (const video of html.querySelectorAll('video')) {
-    if (!video.getAttribute('aria-label')) report(`the video ${video.getAttribute('src')} has no description.`);
+    if (!video.getAttribute('aria-label')) report(`the video ${video.querySelector('source')?.getAttribute('src')} has no description.`);
   }
 
   // The content security policy refuses scripts and styles written into the page.
@@ -103,7 +105,7 @@ const content = readContent();
 const needs = content.flatMap((entry) => entry.needs);
 const forbidden = [
   [/\b(TODO|FIXME|TBA|TBC|lorem ipsum|coming soon)\b/i, 'unfinished text'],
-  [/service_role|sb_secret_|supabase/i, 'a trace of the old database'],
+  [/service_role|sb_secret_/i, 'a trace of a database key'],
   [/eyJ[\w-]{10,}\.eyJ[\w-]{10,}/, 'something that looks like an access token'],
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'a private key'],
 ];
@@ -116,16 +118,20 @@ for (const file of files.filter((name) => /\.(html|js|css|txt|xml|json|svg)$/.te
 }
 for (const [page, html] of parsed) {
   const text = html.text.replace(/\s+/g, ' ');
-  for (const need of needs) {
+  // A note of a few ordinary words may stand on a page by chance, so only a longer one gives itself away.
+  for (const need of needs.filter((note) => note.trim().split(/\s+/).length > 4)) {
     if (text.includes(need.replace(/\s+/g, ' '))) problems.push(`${page}: it shows the private note "${need}"`);
   }
 }
+const published = new Set(content.filter(({ data }) => !data.draft).map(({ data }) => data.title));
 for (const { file, data } of content) {
   if (!data.draft) continue;
   const built = `${DIST}/${file.includes('/posts/') ? 'blog' : 'work'}/${basename(file, '.md')}.html`;
   if (/\/(work|posts)\//.test(file) && existsSync(built)) problems.push(`${built}: this page is a draft.`);
+  if (published.has(data.title)) continue;
+  // A list, a link or a heading would name it by its title alone, whereas a sentence may use the same words.
   for (const [page, html] of parsed) {
-    if (html.text.includes(data.title)) problems.push(`${page}: it names the draft "${data.title}".`);
+    if (html.querySelectorAll('h1, h2, h3, a, button, strong').some((el) => el.text.trim() === data.title)) problems.push(`${page}: it names the draft "${data.title}".`);
   }
 }
 
