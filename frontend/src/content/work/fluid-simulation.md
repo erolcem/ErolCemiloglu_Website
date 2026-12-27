@@ -8,6 +8,7 @@ order: 3
 poster: ../../assets/media/fluid-simulation.jpg
 alt: Pale smoke curls and spreads across a dark square
 caption: A recording of the simulator. A bright source moves through the fluid, which carries the smoke away and folds it over.
+video: ../../assets/media/fluid-simulation.mp4
 tools: [C++, OpenMP, SFML]
 repo: MonashDeepNeuron/FluidSim
 language: C++

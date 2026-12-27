@@ -7,19 +7,21 @@ const month = z.string().regex(/^\d{4}(-\d{2})?$/, 'Write a year, or a year and 
 // What only Erol can supply. `npm run dev` shows these; the published pages never do.
 const needs = z.array(z.string()).default([]);
 
-// A still picture with its words. A video of the same name beside it is used if there is one.
+// A still picture with its words, and a video that takes its place once it plays.
 const picture = (image: ImageFunction) => ({
   poster: image().optional(),
   alt: z.string().optional(),
   caption: z.string().optional(),
+  video: z.string().regex(/^\.\.\/\.\.\/assets\/media\/[^/]+\.mp4$/, 'Write the video as ../../assets/media/name.mp4.').optional(),
 });
-const described = (data: { poster?: unknown; alt?: string; caption?: string }) => !data.poster || !!(data.alt && data.caption);
-const undescribed = 'A picture needs `alt` and `caption` as well.';
+const described = (data: { poster?: unknown; alt?: string; caption?: string; video?: string }) =>
+  data.poster ? !!(data.alt && data.caption) : !data.video;
+const undescribed = 'A picture needs `alt` and `caption` as well, and a video needs a picture.';
 
 const work = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/work' }),
   // A project needs only a title, a summary, a date and an order. It gets a page of its own
-  // once there is text below the front matter, and a place among the large ones once it has a picture.
+  // once there is text below the front matter, and fills the viewer on Home once it has a picture.
   schema: ({ image }) =>
     z
       .object({
@@ -28,7 +30,7 @@ const work = defineCollection({
         summary: z.string().max(200),
         start: month,
         end: month.optional(),
-        // Position in the lists, from 1. The first three with a picture are large on the home page.
+        // Position in the lists, from 1. The first is the one that Home shows when it opens.
         order: z.number(),
         role: z.string().optional(),
         ...picture(image),
@@ -77,9 +79,25 @@ const experience = defineCollection({
       .refine(described, undescribed),
 });
 
-const pages = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/pages' }),
-  schema: z.object({ description: z.string().max(200), headline: z.string().optional(), needs }),
+const posts = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/posts' }),
+  schema: ({ image }) =>
+    z
+      .object({
+        title: z.string(),
+        summary: z.string().max(200),
+        date: z.coerce.date(),
+        ...picture(image),
+        draft: z.boolean().default(false),
+        needs,
+      })
+      .refine(described, undescribed),
 });
 
-export const collections = { work, experience, pages };
+// The heading, description and text of each page. The menu takes its words from the headings.
+const pages = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/pages' }),
+  schema: z.object({ title: z.string(), description: z.string().max(200), needs }),
+});
+
+export const collections = { work, experience, posts, pages };

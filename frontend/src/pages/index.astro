@@ -1,41 +1,20 @@
 ---
 import { getEntry, render } from 'astro:content';
-import Evidence from '../components/Evidence.astro';
 import Needs from '../components/Needs.astro';
-import ProjectRows from '../components/ProjectRows.astro';
+import Viewer from '../components/Viewer.astro';
 import { getWork } from '../content';
 import Base from '../layouts/Base.astro';
-import { site } from '../site';
-
-// Three projects have room for their evidence. A few more follow in a list, and Work holds them all.
-const LARGE = 3;
-const LISTED = 6;
 
 const page = (await getEntry('pages', 'home'))!;
 const { Content } = await render(page);
-const work = await getWork();
-const large = work.filter(({ data }) => data.poster).slice(0, LARGE);
-const others = work.filter((entry) => !large.includes(entry));
 ---
 
 <Base description={page.data.description}>
-  <div class="statement">
-    <h1>{page.data.headline ?? site.role}</h1>{' '}
-    <Content />
-  </div>
-  <Needs items={page.data.needs} />
-  {large.map((entry, index) => <Evidence entry={entry} eager={index === 0} />)}
-  {
-    others.length > 0 && (
-      <section aria-labelledby="more">
-        <h2 id="more">More projects</h2>
-        <ProjectRows entries={others.slice(0, LISTED)} level="h3" />
-        {others.length > LISTED && (
-          <p class="all">
-            <a href="/work">All {work.length} projects</a>
-          </p>
-        )}
-      </section>
-    )
-  }
+  <Viewer entries={await getWork()}>
+    <div class="statement">
+      <h1>{page.data.title}</h1>{' '}
+      <Content />
+    </div>
+    <Needs items={page.data.needs} />
+  </Viewer>
 </Base>

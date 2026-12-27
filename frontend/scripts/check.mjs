@@ -3,13 +3,15 @@
 import { existsSync, globSync, readFileSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { parse } from 'node-html-parser';
+import sharp from 'sharp';
 import { readContent } from './read-content.mjs';
 
 const DIST = 'dist';
 const MAX_FILE_MB = 3;
 const problems = [];
 
-const files = globSync(`${DIST}/**/*`).filter((file) => statSync(file).isFile());
+// The editing form in dist/admin is a program of its own, which no visitor is led to.
+const files = globSync(`${DIST}/**/*`).filter((file) => statSync(file).isFile() && !file.startsWith(join(DIST, 'admin')));
 const pages = files.filter((file) => file.endsWith('.html'));
 const config = JSON.parse(readFileSync('vercel.json', 'utf8'));
 const origin = /site: '(.+?)'/.exec(readFileSync('astro.config.mjs', 'utf8'))[1];
@@ -120,10 +122,21 @@ for (const [page, html] of parsed) {
 }
 for (const { file, data } of content) {
   if (!data.draft) continue;
-  const built = `${DIST}/work/${basename(file, '.md')}.html`;
-  if (file.includes('/work/') && existsSync(built)) problems.push(`${built}: this page is a draft.`);
+  const built = `${DIST}/${file.includes('/posts/') ? 'blog' : 'work'}/${basename(file, '.md')}.html`;
+  if (/\/(work|posts)\//.test(file) && existsSync(built)) problems.push(`${built}: this page is a draft.`);
   for (const [page, html] of parsed) {
     if (html.text.includes(data.title)) problems.push(`${page}: it names the draft "${data.title}".`);
+  }
+}
+
+// A phone hides the time and place of a recording in the file. This repository is public, so none may enter it.
+for (const file of globSync('src/assets/**/*').filter((name) => statSync(name).isFile())) {
+  if (/\.(mp4|mov)$/i.test(file)) {
+    const text = readFileSync(file, 'latin1');
+    if (/\xa9xyz|ISO6709|com\.apple\.quicktime/.test(text)) problems.push(`${file}: it may reveal where it was recorded.`);
+  } else if (/\.(jpe?g|png|webp|avif|tiff?|heic)$/i.test(file)) {
+    const { exif, xmp } = await sharp(file).metadata();
+    if (exif || xmp) problems.push(`${file}: it may reveal where and when it was taken.`);
   }
 }
 

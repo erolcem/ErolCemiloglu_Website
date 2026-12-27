@@ -1,0 +1,54 @@
+---
+import { render } from 'astro:content';
+import Clip from '../../components/Clip.astro';
+import Needs from '../../components/Needs.astro';
+import Prose from '../../components/Prose.astro';
+import { formatDay, getPosts, type Post } from '../../content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((entry, index) => ({ params: { id: entry.id }, props: { entry, earlier: posts[index + 1] } }));
+}
+
+interface Props {
+  entry: Post;
+  earlier?: Post;
+}
+const { entry, earlier } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+---
+
+<Base title={data.title} description={data.summary} preview={data.poster} previewAlt={data.alt}>
+  <article class="project">
+    <div class:list={['open', { pictured: data.poster }]}>
+      <div>
+        <h1>{data.title}</h1>
+        <p class="lead">{data.summary}</p>
+        <p class="quiet"><time datetime={data.date.toISOString().slice(0, 10)}>{formatDay(data.date)}</time></p>
+      </div>
+      {
+        data.poster && (
+          <figure>
+            <Clip entry={entry} eager />
+            <figcaption>{data.caption}</figcaption>
+          </figure>
+        )
+      }
+    </div>
+    <Needs items={data.needs} />
+    <Prose><Content /></Prose>
+  </article>
+
+  {
+    earlier && (
+      <a class="next" href={`/blog/${earlier.id}`}>
+        <span>
+          <span class="quiet">Earlier post</span>
+          <strong>{earlier.data.title}</strong>
+        </span>
+      </a>
+    )
+  }
+</Base>

@@ -1,49 +1,59 @@
-// Plays the clips marked data-ambient while they are in view. Without this script,
-// or when the reader has asked for less motion, each clip keeps its still picture
-// and the browser's ordinary controls.
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
+// Plays each clip without sound while it is in view, with a button to stop it. Without this script,
+// or when the reader has asked for less motion, a clip keeps its still picture and the browser's
+// ordinary controls.
+import { calm, isShown, onChosen } from './shown';
 
-if (!calm.matches) {
-  document.querySelectorAll<HTMLVideoElement>('video[data-ambient]').forEach((video) => {
-    let paused = false; // by the reader, as opposed to by scrolling away
-    let inView = false;
+const SIGNS = { Pause: 'M3 2h4v12H3zM9 2h4v12H9z', Play: 'M4 2l10 6-10 6z' };
 
-    const button = document.createElement('button');
-    button.type = 'button';
-    const label = video.getAttribute('aria-label') ?? '';
+document.querySelectorAll<HTMLVideoElement>('.clip video').forEach((video) => {
+  const reveal = () => {
+    if (isShown(video) && video.dataset.poster) {
+      video.poster = video.dataset.poster;
+      delete video.dataset.poster;
+    }
+  };
+  if (calm) {
+    onChosen(reveal);
+    return;
+  }
 
-    const update = () => {
-      const run = inView && !paused;
-      button.textContent = paused ? 'Play' : 'Pause';
-      button.setAttribute('aria-label', `${button.textContent} the video: ${label}`);
-      if (run) {
-        // A browser may refuse to play, for instance to save power. The reader then gets a play button.
-        video.play().catch((error: DOMException) => {
-          if (error.name === 'NotAllowedError') {
-            paused = true;
-            update();
-          }
-        });
-      } else {
-        video.pause();
-      }
-    };
+  let paused = false; // by the reader, as opposed to by scrolling away
+  let inView = false;
+  const button = document.createElement('button');
+  button.type = 'button';
 
-    button.addEventListener('click', () => {
-      paused = !paused;
-      update();
-    });
+  const update = () => {
+    reveal();
+    const action = paused ? 'Play' : 'Pause';
+    button.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${SIGNS[action]}"/></svg>`;
+    button.setAttribute('aria-label', `${action} the video: ${video.getAttribute('aria-label') ?? ''}`);
+    if (inView && !paused && isShown(video)) {
+      // A browser may refuse to play, for instance to save power. The reader then gets a play button.
+      video.play().catch((error: DOMException) => {
+        if (error.name === 'NotAllowedError') {
+          paused = true;
+          update();
+        }
+      });
+    } else {
+      video.pause();
+    }
+  };
 
-    video.removeAttribute('controls');
-    video.after(button);
+  button.addEventListener('click', () => {
+    paused = !paused;
     update();
-
-    new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.isIntersecting;
-        update();
-      },
-      { threshold: 0.4 },
-    ).observe(video);
   });
-}
+  video.removeAttribute('controls');
+  video.after(button);
+  update();
+  onChosen(update);
+
+  new IntersectionObserver(
+    (entries) => {
+      inView = entries.at(-1)!.isIntersecting;
+      update();
+    },
+    { threshold: 0.35 },
+  ).observe(video);
+});

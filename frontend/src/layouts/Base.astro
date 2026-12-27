@@ -1,11 +1,13 @@
 ---
-import '@fontsource-variable/archivo/wght.css';
+import '@fontsource-variable/host-grotesk/wght.css';
 import '../styles/global.css';
-import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+import fontUrl from '@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2?url';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { getEntry } from 'astro:content';
 import defaultPreview from '../assets/preview.png';
 import Contact from '../components/Contact.astro';
+import { getPosts } from '../content';
 import { site } from '../site';
 
 interface Props {
@@ -28,11 +30,13 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
 const canonical = new URL(path, Astro.site).href;
 const image = await getImage({ src: preview, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 
-const nav = [
-  { href: '/work', label: 'Work' },
-  { href: '/experience', label: 'Experience' },
-  { href: '/about', label: 'About' },
-];
+const posts = await getPosts();
+const nav = await Promise.all(
+  (['work', 'experience', ...(posts.length > 0 ? (['blog'] as const) : []), 'about'] as const).map(async (id) => ({
+    href: `/${id}`,
+    label: (await getEntry('pages', id))!.data.title,
+  })),
+);
 ---
 
 <!doctype html>
@@ -73,7 +77,7 @@ const nav = [
     </header>
     <main id="main"><slot /></main>
     <footer>
-      <p>{site.name}, {site.role.toLowerCase()} in Melbourne</p>
+      <p>{site.name}, {site.role.toLowerCase()} in {site.place}</p>
       <Contact />
     </footer>
   </body>
