@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import stored from './repos.json';
@@ -10,6 +11,10 @@ export const getWork = async () =>
 export const getExperience = async () =>
   (await getCollection('experience', shown)).sort((a, b) => b.data.start.localeCompare(a.data.start));
 
+export const getPosts = async () =>
+  (await getCollection('posts', shown)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+export type Post = CollectionEntry<'posts'>;
 export type Work = CollectionEntry<'work'>;
 
 // A project has a page of its own once something is written below its front matter.
@@ -25,17 +30,16 @@ export function repoFor(entry: Work) {
   return { url: `https://github.com/${name}`, facts };
 }
 
-const videos = import.meta.glob<string>('./assets/media/*.mp4', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
+// Every video is served by src/pages/media.
 export function videoFor({ id, data }: { id: string; data: { video?: string } }) {
   if (!data.video) return undefined;
-  const video = videos[data.video.replace('../../', './')];
-  if (!video) throw new Error(`${id} names a video that does not exist: ${data.video}`);
-  return video;
+  const name = data.video.split('/').at(-1)!;
+  if (!existsSync(`src/assets/media/${name}`)) throw new Error(`${id} names a video that does not exist: ${data.video}`);
+  return `/media/${name}`;
 }
+
+export const formatDay = (day: Date) =>
+  new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' }).format(day);
 
 export function formatMonth(value: string) {
   const [year, month] = value.split('-');

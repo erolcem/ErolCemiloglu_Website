@@ -4,25 +4,26 @@ import type { CollectionEntry } from 'astro:content';
 import { videoFor } from '../content';
 
 interface Props {
-  entry: CollectionEntry<'work' | 'experience'>;
-  // An ambient clip plays by itself while it is in view. The others wait for the reader.
-  ambient?: boolean;
+  entry: CollectionEntry<'work' | 'experience' | 'posts'>;
   // Set for the first picture on a page, which should load at once.
   eager?: boolean;
+  // Set in the viewer, where a still picture is fetched only once its project is chosen.
+  deferred?: boolean;
 }
-const { entry, ambient = false, eager = false } = Astro.props;
+const { entry, eager = false, deferred = false } = Astro.props;
 const { poster, alt = '' } = entry.data;
 if (!poster) throw new Error(`${entry.id} has no picture.`);
 const video = videoFor(entry);
 const still = await getImage({ src: poster, width: Math.min(1600, poster.width), format: 'webp' });
 ---
 
-<div class:list={['clip', { ambient }]}>
+<div class:list={['clip', { narrow: poster.width < 800 }]}>
   {
     video ? (
       <video
         src={video}
-        poster={still.src}
+        poster={deferred ? undefined : still.src}
+        data-poster={deferred ? still.src : undefined}
         width={poster.width}
         height={poster.height}
         aria-label={alt}
@@ -31,10 +32,9 @@ const still = await getImage({ src: poster, width: Math.min(1600, poster.width),
         muted
         loop
         playsinline
-        data-ambient={ambient ? '' : undefined}
       />
     ) : (
-      <Image src={poster} alt={alt} widths={[640, 1280, 1920].filter((width) => width <= poster.width)} sizes="100vw" loading={eager ? 'eager' : 'lazy'} />
+      <Image src={poster} alt={alt} widths={[640, 1280, 1920].filter((width) => width <= poster.width)} sizes="(min-width: 50rem) 60vw, 100vw" loading={eager ? 'eager' : 'lazy'} />
     )
   }
 </div>

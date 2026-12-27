@@ -1,8 +1,10 @@
 // The editing form at /admin. It runs wholly in the browser of the person who opens it:
 // the site has no server behind it, and visitors' pages load none of this.
-import { init } from '@sveltia/cms';
+import { init, registerEditorComponent } from '@sveltia/cms';
 import { config } from './config';
+import { inText } from './in-text';
 import { prepareChosenVideos } from './video';
 
 prepareChosenVideos();
+for (const component of inText) registerEditorComponent(component);
 init({ config });

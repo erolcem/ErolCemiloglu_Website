@@ -15,7 +15,7 @@ const seed = (): Plugin => ({
   apply: 'build',
   transformIndexHtml: () => [{ tag: 'link', attrs: { rel: 'cms-seed-url', href: '/admin/seed/manifest.json' }, injectTo: 'head' }],
   generateBundle() {
-    const files = globSync(['src/content/**/*.md', 'src/assets/media/*'], { cwd: site }).map((file) => file.replaceAll('\\', '/'));
+    const files = globSync(['src/content/**/*.{md,json}', 'src/assets/media/*'], { cwd: site }).map((file) => file.replaceAll('\\', '/'));
     for (const file of files) this.emitFile({ type: 'asset', fileName: `seed/frontend/${file}`, source: readFileSync(`${site}/${file}`) });
     this.emitFile({ type: 'asset', fileName: 'seed/manifest.json', source: JSON.stringify({ files: files.map((file) => `frontend/${file}`) }) });
   },

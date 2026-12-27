@@ -1,0 +1,68 @@
+---
+// Every project by name, beside one screen that shows the chosen one. On a computer the pointer or
+// the keyboard chooses. On a phone the screen stays at the top, and the list chooses as it scrolls.
+import { pageFor, repoFor, type Work } from '../content';
+import Clip from './Clip.astro';
+import Links from './Links.astro';
+import Measure from './Measure.astro';
+import Stages from './Stages.astro';
+
+interface Props {
+  entries: Work[];
+}
+const { entries } = Astro.props;
+
+// The title leads to the project's own page, or else to its code.
+const goalFor = (entry: Work) => pageFor(entry) ?? repoFor(entry)?.url ?? entry.data.links[0]?.url;
+// What fills the screen for a project that has no picture.
+const wordsFor = ({ data }: Work) => {
+  const words = data.result ?? data.repo?.split('/')[1].replaceAll(/[_-]/g, ' ') ?? data.title;
+  return words[0].toUpperCase() + words.slice(1);
+};
+---
+
+<div class="viewer">
+  <div class="opening"><slot /></div>
+  <ol class="names">
+    {
+      entries.map((entry, index) => {
+        const { title, summary, start, end, measure } = entry.data;
+        const goal = goalFor(entry);
+        return (
+          <li class:list={{ on: index === 0 }} data-page={pageFor(entry)}>
+            <h2>{goal ? <a href={goal}>{title}</a> : <button type="button">{title}</button>}</h2>
+            <span class="quiet">{(end ?? start).slice(0, 4)}</span>
+            <div class="brief">
+              <p>{summary}</p>
+              {measure && <Measure measure={measure} />}
+              <Links entry={entry} />
+            </div>
+          </li>
+        );
+      })
+    }
+  </ol>
+  <div class="screen">
+    {
+      entries.map((entry, index) => {
+        const { title, summary, poster, caption, measure, stages } = entry.data;
+        return (
+          <section class:list={['panel', { on: index === 0 }]} aria-label={title}>
+            {poster ? <Clip entry={entry} eager={index === 0} deferred={index > 0} /> : <p class="plate">{wordsFor(entry)}</p>}
+            <div class="detail">
+              <p>{summary}</p>
+              <Links entry={entry} />
+              {measure && <Measure measure={measure} />}
+              <Stages stages={stages} />
+              {poster && !measure && <p class="quiet caption">{caption}</p>}
+            </div>
+          </section>
+        );
+      })
+    }
+  </div>
+</div>
+
+<script>
+  import '../scripts/viewer.ts';
+</script>

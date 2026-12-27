@@ -122,8 +122,8 @@ for (const [page, html] of parsed) {
 }
 for (const { file, data } of content) {
   if (!data.draft) continue;
-  const built = `${DIST}/work/${basename(file, '.md')}.html`;
-  if (file.includes('/work/') && existsSync(built)) problems.push(`${built}: this page is a draft.`);
+  const built = `${DIST}/${file.includes('/posts/') ? 'blog' : 'work'}/${basename(file, '.md')}.html`;
+  if (/\/(work|posts)\//.test(file) && existsSync(built)) problems.push(`${built}: this page is a draft.`);
   for (const [page, html] of parsed) {
     if (html.text.includes(data.title)) problems.push(`${page}: it names the draft "${data.title}".`);
   }

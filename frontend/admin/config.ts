@@ -5,6 +5,8 @@ import type { CmsConfig, Field } from '@sveltia/cms';
 // Entries name their pictures by the path from the entry, as Astro expects.
 const media = { media_folder: '/frontend/src/assets/media', public_folder: '../../assets/media' };
 
+const publicAtOnce = 'The repository is public, so anybody can read an entry there from its first save, even a draft.';
+
 const month: [string, string] = ['^\\d{4}(-(0[1-9]|1[0-2]))?$', 'Write a year, or a year and month such as 2026-03.'];
 
 const text = (name: string, label: string, more: Partial<Field> = {}) => ({ name, label, widget: 'string', ...more }) as Field;
@@ -45,7 +47,7 @@ const picture: Field[] = [
 ];
 
 const last: Field[] = [
-  { name: 'draft', label: 'Draft', widget: 'boolean', default: false, hint: 'Keeps this off the site. The repository is public, so a draft can still be read there.' },
+  { name: 'draft', label: 'Draft', widget: 'boolean', default: false, hint: `Keeps this off the site. ${publicAtOnce}` },
   { name: 'needs', label: 'Still missing', label_singular: 'note', widget: 'list', ...optional, on_demand: true, field: text('note', 'Note'), hint: 'Notes on what is still to be written. The site never shows them, but the public repository does.' },
 ];
 
@@ -55,14 +57,14 @@ const body: Field = {
   widget: 'richtext',
   ...open,
   buttons: ['bold', 'italic', 'link', 'heading-two', 'heading-three', 'bulleted-list', 'numbered-list', 'code'],
-  editor_components: ['image', 'table', 'code-block'],
+  editor_components: ['picture', 'video', 'table', 'code-block'],
 };
 
-const page = (name: string, label: string, more: Field[] = []) => ({
+const page = (name: string, label: string) => ({
   name,
   label,
   file: `frontend/src/content/pages/${name}.md`,
-  fields: [text('description', 'Description', { hint: 'Shown by search engines, in at most 200 characters.', maxlength: 200 }), ...more, last[1], body],
+  fields: [text('title', 'Heading'), text('description', 'Description', { hint: 'Shown by search engines, in at most 200 characters.', maxlength: 200 }), last[1], body],
 });
 
 export const config: CmsConfig = {
@@ -95,9 +97,12 @@ export const config: CmsConfig = {
   editor: { preview: false, assistant: false },
   collections: [
     {
+      // The private board opens this collection and `blog` with a new entry filled in, by an address such as
+      // /admin#/collections/work/new?title=…&summary=…&start=…&body=… so these names must stay.
       name: 'work',
       label: 'Projects',
       label_singular: 'Project',
+      description: publicAtOnce,
       icon: 'precision_manufacturing',
       folder: 'frontend/src/content/work',
       ...media,
@@ -108,7 +113,7 @@ export const config: CmsConfig = {
         text('title', 'Title'),
         { name: 'summary', label: 'Summary', widget: 'text', maxlength: 200, hint: 'One or two sentences on what it is.' },
         ...dates,
-        { name: 'order', label: 'Position in the list', widget: 'number', value_type: 'int', min: 1, default: 100, hint: 'The first three with a picture are the large ones on Home.' },
+        { name: 'order', label: 'Position in the list', widget: 'number', value_type: 'int', min: 1, default: 100, hint: 'The first is the one that Home shows when it opens.' },
         ...picture,
         text('role', 'Your role', { ...optional, on_demand: true }),
         text('result', 'Result', { ...optional, on_demand: true, maxlength: 60, hint: 'What came of it, in a few words.' }),
@@ -137,9 +142,30 @@ export const config: CmsConfig = {
       ],
     },
     {
+      name: 'blog',
+      label: 'Blog',
+      description: publicAtOnce,
+      label_singular: 'Post',
+      icon: 'article',
+      folder: 'frontend/src/content/posts',
+      ...media,
+      slug: { template: '{{title}}', editable: ['create'], hint: 'The permanent address of the post, after /blog/.' },
+      preview_path: 'blog/{{slug}}',
+      sortable_fields: { fields: ['date', 'title'], default: { field: 'date', direction: 'descending' } },
+      fields: [
+        text('title', 'Title'),
+        { name: 'summary', label: 'Summary', widget: 'text', maxlength: 200, hint: 'One or two sentences, shown in the list of posts and by search engines.' },
+        { name: 'date', label: 'Date', widget: 'datetime', type: 'date', format: 'YYYY-MM-DD', default: '{{now}}' },
+        ...picture,
+        { ...body, required: true, hint: 'Pictures and videos can stand between the paragraphs.' } as Field,
+        ...last,
+      ],
+    },
+    {
       name: 'experience',
       label: 'Experience',
       label_singular: 'Entry',
+      description: publicAtOnce,
       icon: 'work_history',
       folder: 'frontend/src/content/experience',
       ...media,
@@ -162,7 +188,28 @@ export const config: CmsConfig = {
       label: 'Pages',
       icon: 'web',
       ...media,
-      files: [page('home', 'Home', [text('headline', 'Headline', optional)]), page('about', 'About'), page('work', 'Work'), page('experience', 'Experience')],
+      files: [page('home', 'Home'), page('about', 'About'), page('work', 'Work'), page('experience', 'Experience'), page('blog', 'Blog'), page('not-found', 'Page not found')],
+    },
+    {
+      name: 'details',
+      label: 'Site details',
+      icon: 'badge',
+      files: [
+        {
+          name: 'site',
+          label: 'Name, email address and links',
+          file: 'frontend/src/content/site.json',
+          fields: [
+            text('name', 'Name'),
+            text('role', 'Role', { hint: 'Shown at the foot of every page and by search engines.' }),
+            text('place', 'Place'),
+            text('email', 'Email address', { ...open, type: 'email', hint: 'Shown to everybody. Leave it empty to show none.' }),
+            { name: 'cv', label: 'CV', widget: 'file', ...open, accept: 'application/pdf', choose_url: false, media_folder: '/frontend/public', public_folder: '/', hint: 'A PDF file. Remove your street address and telephone number from it first.' },
+            text('github', 'GitHub', { type: 'url', pattern: ['^https://', 'Begin with https://.'] }),
+            text('linkedin', 'LinkedIn', { type: 'url', pattern: ['^https://', 'Begin with https://.'] }),
+          ],
+        },
+      ],
     },
   ],
 };

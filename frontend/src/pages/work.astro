@@ -8,8 +8,8 @@ import Base from '../layouts/Base.astro';
 const page = (await getEntry('pages', 'work'))!;
 ---
 
-<Base title="Work" description={page.data.description}>
-  <h1>Work</h1>
+<Base title={page.data.title} description={page.data.description}>
+  <h1>{page.data.title}</h1>
   <ProjectRows entries={await getWork()} pictures level="h2" />
   <Needs items={page.data.needs} />
 </Base>
