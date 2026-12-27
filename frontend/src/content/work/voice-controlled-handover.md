@@ -1,7 +1,7 @@
 ---
 title: Talking to a robot while building with it
 summary: An experiment with 21 people tested whether a voice assistant helps someone who assembles scaffolding with a robot. It improved timing and raised the workload.
-role: Robotics researcher and co-author
+role: Research assistant and co-author
 start: "2025-05"
 end: "2026-02"
 order: 2

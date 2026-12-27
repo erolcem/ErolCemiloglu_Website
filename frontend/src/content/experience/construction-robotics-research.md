@@ -1,11 +1,11 @@
 ---
-title: Robotics researcher
+title: Research assistant
 organisation: Civil engineering, Monash University
 section: Positions
-start: "2025-05"
-end: "2026-02"
+start: "2025-10"
+end: "2026-06"
 needs:
-  - The exact title of the position.
+  - Whether the position ended in June 2026, as LinkedIn says, or in February 2026.
 ---
 
-I designed and ran an experiment on [how people work beside a robot that they can talk to](/work/voice-controlled-handover), which led to a published paper.
+I continued my honours research on [how people work beside a robot that they can talk to](/work/voice-controlled-handover) and co-wrote the paper that came of it.
