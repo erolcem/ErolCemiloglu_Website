@@ -7,14 +7,16 @@ const month = z.string().regex(/^\d{4}(-\d{2})?$/, 'Write a year, or a year and 
 // What only Erol can supply. `npm run dev` shows these; the published pages never do.
 const needs = z.array(z.string()).default([]);
 
-// A still picture with its words. A video of the same name beside it is used if there is one.
+// A still picture with its words, and a video that takes its place once it plays.
 const picture = (image: ImageFunction) => ({
   poster: image().optional(),
   alt: z.string().optional(),
   caption: z.string().optional(),
+  video: z.string().regex(/^\.\.\/\.\.\/assets\/media\/[^/]+\.mp4$/, 'Write the video as ../../assets/media/name.mp4.').optional(),
 });
-const described = (data: { poster?: unknown; alt?: string; caption?: string }) => !data.poster || !!(data.alt && data.caption);
-const undescribed = 'A picture needs `alt` and `caption` as well.';
+const described = (data: { poster?: unknown; alt?: string; caption?: string; video?: string }) =>
+  data.poster ? !!(data.alt && data.caption) : !data.video;
+const undescribed = 'A picture needs `alt` and `caption` as well, and a video needs a picture.';
 
 const work = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/work' }),

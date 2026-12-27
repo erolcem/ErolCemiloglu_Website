@@ -13,7 +13,7 @@ interface Props {
 const { entry, ambient = false, eager = false } = Astro.props;
 const { poster, alt = '' } = entry.data;
 if (!poster) throw new Error(`${entry.id} has no picture.`);
-const video = videoFor(entry.id);
+const video = videoFor(entry);
 const still = await getImage({ src: poster, width: Math.min(1600, poster.width), format: 'webp' });
 ---
 

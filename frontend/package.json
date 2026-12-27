@@ -7,19 +7,24 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/repos.mjs && astro check && astro build && node scripts/prune.mjs && node scripts/check.mjs",
+    "build": "node scripts/repos.mjs && astro check && astro build && vite build admin && node scripts/prune.mjs && node scripts/check.mjs",
     "preview": "astro preview",
+    "admin": "vite admin",
     "needs": "node scripts/needs.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/archivo": "^6.0.0",
-    "astro": "^7.5.3"
+    "@sveltia/cms": "5.25.0",
+    "astro": "^7.5.3",
+    "mediabunny": "1.66.8"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "node-html-parser": "^9.0.23",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
+    "vite": "^8.4.6",
     "yaml": "^2.9.1"
   }
 }

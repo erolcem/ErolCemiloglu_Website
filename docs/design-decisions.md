@@ -74,6 +74,24 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 
 **Rejected.** A separate list of smaller pieces, which is where they were at first, because each would have had to be rewritten to be promoted.
 
+## The form writes the same files
+
+**Choice.** The form at `/admin` is [Sveltia CMS](https://sveltiacms.app), built from its package and served by this site. It runs in the editor's browser and writes to GitHub with a token that its owner creates for this repository alone. Every change is a pull request first.
+
+**Reason.** Adding a project becomes as easy as with a database, yet no server is added that could fail, and no other company can write to the repository. A pull request means that a change is checked before anybody sees it.
+
+**Cost.** The token stays in the browser of each device that is used, so a lost device means revoking it on GitHub. The page `/admin` also needs looser style rules than the rest, which is why `vercel.json` gives it a policy of its own.
+
+**Rejected.** Pages CMS, because it needs either a server and a database here or a company with write access. A database, because the pages would then depend on it.
+
+## Recordings are cleaned before they leave the device
+
+**Choice.** `admin/video.ts` makes a chosen video small, silent and free of hidden data before the form receives it. The build refuses a picture or a video that still holds such data.
+
+**Reason.** A phone writes the place of recording into the file. A public repository keeps everything that ever enters it, so cleaning a file during the build would come too late.
+
+**Rejected.** A video service, because it would place another company between the site and its readers.
+
 ## Repository facts are read when the site is built
 
 **Choice.** `scripts/repos.mjs` asks GitHub for the language and the last change of each repository. The answers are kept in `src/repos.json`, and the stored values stand if GitHub does not answer. A repository that visitors cannot open loses its link.

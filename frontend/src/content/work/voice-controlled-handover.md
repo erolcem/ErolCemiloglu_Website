@@ -8,6 +8,7 @@ order: 1
 poster: ../../assets/media/voice-controlled-handover.jpg
 alt: A robot arm on a mobile base holds out a white pipe to a person crouching beside a scaffold frame
 caption: The robot brings a pipe to the scaffold, where a person in a motion-capture suit is waiting to fix it in place.
+video: ../../assets/media/voice-controlled-handover.mp4
 result: 10 seconds less waiting before each handover
 measure:
   what: Time spent standing ready before each handover

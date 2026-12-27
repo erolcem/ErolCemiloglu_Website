@@ -30,7 +30,12 @@ const videos = import.meta.glob<string>('./assets/media/*.mp4', {
   query: '?url',
   import: 'default',
 });
-export const videoFor = (id: string) => videos[`./assets/media/${id}.mp4`];
+export function videoFor({ id, data }: { id: string; data: { video?: string } }) {
+  if (!data.video) return undefined;
+  const video = videos[data.video.replace('../../', './')];
+  if (!video) throw new Error(`${id} names a video that does not exist: ${data.video}`);
+  return video;
+}
 
 export function formatMonth(value: string) {
   const [year, month] = value.split('-');
