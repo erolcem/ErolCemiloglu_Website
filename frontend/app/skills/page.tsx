@@ -1,19 +1,20 @@
 import Link from 'next/link'
-import { createClient } from '@supabase/supabase-js'
+import { createPublicClient } from '@/lib/supabase'
 
 export const revalidate = 60
 
 export default async function SkillsBento() {
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  )
+  const supabase = createPublicClient()
 
-  const { data: skills } = await supabase
+  const { data: skills, error } = await supabase
     .from('skills')
     .select('*')
     .eq('is_public', true)
     .order('id', { ascending: true })
+
+  // Throwing keeps the last good copy of the page online; rendering would
+  // replace it with an empty one.
+  if (error) throw new Error(`Could not read skills: ${error.message}`)
 
   return (
     <div className="min-h-screen bg-black text-white p-8 pt-24">
