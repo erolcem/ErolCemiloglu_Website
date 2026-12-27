@@ -53,7 +53,8 @@ export function summaryOf({ data, body = '' }: Post) {
 export function previewFor(poster?: ImageMetadata) {
   if (!poster) return undefined;
   const { fsPath: file } = poster as ImageMetadata & { fsPath: string };
-  const name = basename(file).replace(/\.\w+$/, '');
+  // The ending stays in the name, because arm.jpg and arm.webp may be different pictures.
+  const name = basename(file).replaceAll('.', '-');
   return { name, file, url: `/preview/${name}.jpg` };
 }
 
