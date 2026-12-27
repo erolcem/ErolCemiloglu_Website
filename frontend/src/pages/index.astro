@@ -1,0 +1,26 @@
+---
+import { getEntry, render } from 'astro:content';
+import Contact from '../components/Contact.astro';
+import Needs from '../components/Needs.astro';
+import WorkList from '../components/WorkList.astro';
+import { getWork } from '../content';
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+
+const page = (await getEntry('pages', 'home'))!;
+const { Content } = await render(page);
+const work = (await getWork()).slice(0, 3);
+---
+
+<Base description={page.data.description}>
+  <section class="intro">
+    <h1>{site.role}</h1>
+    <Content />
+    <Contact />
+  </section>
+  <Needs items={page.data.needs} />
+  <section aria-labelledby="work">
+    <h2 id="work" class="visually-hidden">Work</h2>
+    <WorkList entries={work} level="h3" />
+  </section>
+</Base>

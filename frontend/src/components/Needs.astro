@@ -1,0 +1,19 @@
+---
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+{
+  import.meta.env.DEV && items.length > 0 && (
+    <aside class="needs">
+      <p>Only you can see this note, because it is left out of the published site. This part still needs:</p>
+      <ul>
+        {items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </aside>
+  )
+}

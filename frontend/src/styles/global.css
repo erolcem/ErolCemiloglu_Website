@@ -1,0 +1,429 @@
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#fafbfa, #121615);
+  --ink: light-dark(#17201e, #e6ebe9);
+  --quiet: light-dark(#54615d, #9daaa6);
+  --rule: light-dark(#d5dcd9, #2f3835);
+  --accent: light-dark(#a8380c, #ff9a6b);
+  --wide: 72rem;
+  --gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 'Instrument Sans Variable', system-ui, sans-serif;
+}
+
+/* Every part of the page shares one measure and one left edge. */
+.top,
+main,
+footer {
+  width: min(100% - 2 * var(--gap), var(--wide));
+  margin-inline: auto;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  text-wrap: balance;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+  font-stretch: 85%;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+  margin: 0 0 1.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: 3rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+ul,
+ol {
+  padding-left: 1.25rem;
+}
+
+.quiet,
+figcaption {
+  color: var(--quiet);
+  font-size: 1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.skip {
+  position: absolute;
+  left: var(--gap);
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--ground);
+}
+
+.skip:focus {
+  top: 0.5rem;
+  z-index: 1;
+}
+
+/* Header and footer */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding-block: 1rem;
+  margin-bottom: clamp(2rem, 7vw, 5rem);
+}
+
+.top nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.top a {
+  padding-block: 0.6rem;
+  text-decoration-color: transparent;
+}
+
+.top a:hover,
+.top a[aria-current] {
+  text-decoration-color: var(--accent);
+}
+
+.name {
+  font-weight: 600;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 6rem;
+  padding-block: 1.5rem 2.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+footer p {
+  margin: 0;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact a {
+  display: inline-block;
+  padding-block: 0.35rem;
+}
+
+footer .contact a {
+  padding-block: 0;
+}
+
+/* Home */
+
+.intro {
+  margin-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+.intro p,
+.lead {
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  line-height: 1.45;
+  max-width: 40ch;
+  margin-bottom: 1.5rem;
+}
+
+/* The list of work: the picture leads and the words stand beside it. */
+
+.work-list {
+  display: grid;
+  gap: clamp(3rem, 7vw, 5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-list li {
+  display: grid;
+  gap: 1.25rem var(--gap);
+}
+
+.work-list h2,
+.work-list h3 {
+  font-size: 1.75rem;
+  margin: 0 0 0.75rem;
+}
+
+.work-list p {
+  max-width: 38ch;
+}
+
+.clip {
+  position: relative;
+}
+
+.clip video,
+.clip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0d0f0f;
+}
+
+.work-list .clip :is(video, img) {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.clip button {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  background: rgb(13 15 15 / 0.82);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* One page of work */
+
+.main-clip {
+  margin: 2.5rem 0;
+}
+
+.main-clip.square .clip {
+  max-width: 36rem;
+}
+
+figcaption {
+  margin-top: 0.75rem;
+  max-width: 65ch;
+}
+
+.with-facts {
+  display: grid;
+  gap: 2rem var(--gap);
+}
+
+.facts {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.facts dt {
+  color: var(--quiet);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.prose {
+  max-width: 65ch;
+  min-width: 0;
+}
+
+.prose > h2:first-child {
+  margin-top: 0;
+}
+
+.smaller-work {
+  margin-top: 5rem;
+}
+
+.smaller-work li {
+  margin-bottom: 0.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 1.5rem;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 600;
+}
+
+:is(th, td):not(:first-child) {
+  text-align: right;
+}
+
+:is(th, td):last-child {
+  padding-right: 0;
+}
+
+.stages {
+  margin: 0 0 3rem;
+}
+
+.stages ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A line runs from each stage to the next, as in a signal diagram. */
+.stages li {
+  position: relative;
+  padding: 0 0 1.1rem 2rem;
+}
+
+.stages li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--accent);
+}
+
+.stages li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(0.4rem - 1px);
+  top: 1.25rem;
+  bottom: -0.45rem;
+  width: 2px;
+  background: var(--accent);
+}
+
+.stages strong {
+  display: block;
+  font-weight: 600;
+}
+
+.next {
+  margin-top: 4rem;
+  font-size: 1.25rem;
+}
+
+/* Experience */
+
+.experience ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience li {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.experience li > p {
+  max-width: 65ch;
+  margin-bottom: 0.5rem;
+}
+
+.experience h3 {
+  max-width: 48ch;
+}
+
+/* Shown by `npm run dev` only. */
+.needs {
+  margin-block: 2rem;
+  padding: 1rem 1.25rem;
+  background: light-dark(#fff3b8, #3d3510);
+  font-size: 1rem;
+}
+
+.needs :last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 52rem) {
+  .work-list li {
+    grid-template-columns: 1.6fr 1fr;
+  }
+
+  .with-facts {
+    grid-template-columns: 14rem 1fr;
+  }
+
+  .experience {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    gap: var(--gap);
+    margin-top: 3rem;
+  }
+
+  .experience h2 {
+    margin: 1.4rem 0 0;
+  }
+}
