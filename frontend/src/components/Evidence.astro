@@ -11,7 +11,7 @@ interface Props {
   eager?: boolean;
 }
 const { entry, eager = false } = Astro.props;
-const { title, summary, poster, measure, stages } = entry.data;
+const { title, summary, poster, caption, measure, stages } = entry.data;
 ---
 
 <article class:list={['evidence', { square: poster && poster.width === poster.height }]}>
@@ -23,7 +23,17 @@ const { title, summary, poster, measure, stages } = entry.data;
     </div>
   </div>
   <div class:list={['proof', { measured: measure }]}>
-    <Clip entry={entry} ambient eager={eager} />
+    {
+      // Beside its stages, footage seems to prove that they work, so the caption says what it shows.
+      stages.length > 0 ? (
+        <figure>
+          <Clip entry={entry} ambient eager={eager} />
+          <figcaption>{caption}</figcaption>
+        </figure>
+      ) : (
+        <Clip entry={entry} ambient eager={eager} />
+      )
+    }
     {measure && <Measure measure={measure} />}
   </div>
   <Stages stages={stages} />
