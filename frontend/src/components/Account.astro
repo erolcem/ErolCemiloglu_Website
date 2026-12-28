@@ -1,0 +1,23 @@
+---
+// What Erol did, what came of it and what went wrong. Each part appears once it is written.
+import type { Work } from '../content';
+
+interface Props {
+  entry: Work;
+}
+const { part, outcome, trouble } = Astro.props.entry.data;
+const parts = [
+  ['My part', part],
+  ['What resulted', outcome],
+  ['What went wrong', trouble],
+].flatMap(([heading, words]) => (words ? [{ heading, paragraphs: words.trim().split(/\n\s*\n/) }] : []));
+---
+
+{
+  parts.map(({ heading, paragraphs }) => (
+    <>
+      <h2>{heading}</h2>
+      {paragraphs.map((words) => <p>{words}</p>)}
+    </>
+  ))
+}

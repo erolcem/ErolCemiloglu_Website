@@ -1,13 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
+import Account from '../../components/Account.astro';
 import Clip from '../../components/Clip.astro';
 import Links from '../../components/Links.astro';
 import Measure from '../../components/Measure.astro';
 import Needs from '../../components/Needs.astro';
 import Prose from '../../components/Prose.astro';
 import Stages from '../../components/Stages.astro';
-import { getWork, pageFor, period, type Work } from '../../content';
+import { formatDay, getWork, pageFor, period, postsAbout, type Work } from '../../content';
 import Base from '../../layouts/Base.astro';
 
 export async function getStaticPaths() {
@@ -25,6 +26,7 @@ interface Props {
 const { entry, next } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
+const posts = await postsAbout(entry);
 ---
 
 <Base title={data.title} description={data.summary} preview={data.poster} previewAlt={data.alt}>
@@ -52,9 +54,25 @@ const { Content } = await render(entry);
     <dl class="facts">
       {data.role && <div><dt>My role</dt><dd>{data.role}</dd></div>}
       <div><dt>When</dt><dd>{period(data.start, data.end)}</dd></div>
+      {data.result && !data.measure && <div><dt>Result</dt><dd>{data.result}</dd></div>}
       {data.tools.length > 0 && <div><dt>Built with</dt><dd>{data.tools.join(', ')}</dd></div>}
     </dl>
-    <Prose class="sections"><Content /></Prose>
+    <Prose class="sections">
+      <Content />
+      <Account entry={entry} />
+      {posts.length > 0 && <h2>What I have written about it</h2>}
+      {
+        posts.length > 0 && (
+          <ul>
+            {posts.map(({ id, data: post }) => (
+              <li>
+                <a href={`/blog/${id}`}>{post.title}</a>, <time datetime={post.date.toISOString().slice(0, 10)}>{formatDay(post.date)}</time>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </Prose>
   </article>
 
   {

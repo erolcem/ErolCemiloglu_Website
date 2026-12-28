@@ -28,7 +28,7 @@ Every text is a file under `src/content/`. Edit the file on GitHub or on your co
 
 A picture or a video can stand between the paragraphs of any text, alone on its line: `![What it shows](../../assets/media/name.mp4 "The caption")`. The words that say what it shows are required, and the caption is optional.
 
-The menu names the blog, and `/blog` exists, once a post without `draft: true` is there.
+The menu names the blog, and `/blog` and the feed at `/feed.xml` exist, once a post without `draft: true` is there. A post needs a title, a date and a text. Without a `summary`, its first sentence serves. With `project: fluid-simulation`, the post and the page of that project link to each other.
 
 ## To add a project
 
@@ -51,11 +51,12 @@ The menu names the blog, and `/blog` exists, once a post without `draft: true` i
    | `result` | States the outcome in a few words. |
    | `measure` | Draws a measured result as bars to scale. Where the unit is `s` and no value is over 60, each bar fills in the time that it measures. `voice-controlled-handover.md` has an example. |
    | `stages` | Draws the parts of a system in order. |
+   | `part`, `outcome`, `trouble` | State what you did yourself, what resulted and what went wrong, in plain paragraphs below the text. Each appears once it is written. |
    | `repo` | Links a public repository on GitHub, written as `owner/name`, with its language and last change. |
    | `poster`, `alt`, `caption` | Show a picture from `src/assets/media/`. |
    | `video` | Shows a silent MP4 from the same folder in place of the picture. Keep it under 3 MB, and remove its hidden data first: `ffmpeg -i in.mov -map 0:v:0 -an -map_metadata -1 -vf scale=1280:-2 out.mp4`. |
 
-4. Write below the second `---` to give the project a page of its own. Answer the same questions as the others: the problem, what you did, what governed the design, what you rejected and what resulted.
+4. Write below the second `---`, or fill in one of the three parts above, to give the project a page of its own. Answer the same questions as the others: the problem, what you did, what governed the design, what you rejected and what resulted.
 
 Home names every project by `order` and opens with the first. The screen beside the names shows a project's picture, or its `result` or the name of its repository if it has none.
 
@@ -70,9 +71,10 @@ cd frontend
 npm install
 npm run dev      # shows drafts, and yellow notes where something is missing
 npm run needs    # lists everything that is missing
+npm run av1      # makes smaller copies of new videos, and needs ffmpeg
 npm run build    # builds the site and checks it, as the host does
 ```
 
-`npm run build` refuses a site that has a broken link, an undescribed picture, unfinished text, a link to a closed repository, a trace of a key, a file over 3 MB, or a picture or video that may reveal where it was taken. The host keeps the previous version online when a build is refused.
+`npm run build` refuses a site that has a broken link, an undescribed picture, unfinished text, a link to a closed repository, a trace of a key, a file over 3 MB, a preview picture of the wrong size, or a picture or video that may reveal where it was taken. The host keeps the previous version online when a build is refused.
 
 The reasons behind the design are in [docs/design-decisions.md](../docs/design-decisions.md).

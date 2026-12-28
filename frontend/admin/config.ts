@@ -60,6 +60,8 @@ const body: Field = {
   editor_components: ['picture', 'video', 'table', 'code-block'],
 };
 
+const paragraphs = (name: string, label: string, hint: string): Field => ({ name, label, widget: 'text', ...open, hint });
+
 const page = (name: string, label: string) => ({
   name,
   label,
@@ -137,8 +139,11 @@ export const config: CmsConfig = {
             { name: 'values', label: 'Values', label_singular: 'value', widget: 'list', min: 2, summary: '{{label}}: {{value}}', fields: [text('label', 'Label'), { name: 'value', label: 'Value', widget: 'number', value_type: 'float', min: 0 }] },
           ],
         },
+        { ...body, hint: 'The problem, how it works and what governed the design. The project has a page of its own once this or one of the next three is written.' } as Field,
+        paragraphs('part', 'Your own part', 'What you did yourself, as distinct from what the others did. It appears below the text under “My part”. Leave it empty if the text already says it.'),
+        paragraphs('outcome', 'What resulted', 'What came of it, with numbers where you have them. Leave it empty if the text already says it.'),
+        paragraphs('trouble', 'What went wrong', 'One failure or limit, why it arose, and what you did or would now change. An admitted limit makes the rest easier to believe.'),
         ...last,
-        body,
       ],
     },
     {
@@ -154,8 +159,9 @@ export const config: CmsConfig = {
       sortable_fields: { fields: ['date', 'title'], default: { field: 'date', direction: 'descending' } },
       fields: [
         text('title', 'Title'),
-        { name: 'summary', label: 'Summary', widget: 'text', maxlength: 200, hint: 'One or two sentences, shown in the list of posts and by search engines.' },
+        { name: 'summary', label: 'Summary', widget: 'text', ...open, maxlength: 200, hint: 'One or two sentences, shown in the list of posts and by search engines. If it is empty, the first sentence of the text serves.' },
         { name: 'date', label: 'Date', widget: 'datetime', type: 'date', format: 'YYYY-MM-DD', default: '{{now}}' },
+        { name: 'project', label: 'About the project', widget: 'relation', ...open, collection: 'work', value_field: '{{slug}}', display_fields: ['title'], search_fields: ['title'], hint: 'The post and the page of this project then link to each other.' },
         ...picture,
         { ...body, required: true, hint: 'Pictures and videos can stand between the paragraphs.' } as Field,
         ...last,

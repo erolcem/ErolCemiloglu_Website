@@ -1,4 +1,5 @@
-# Visits the live site every Monday and opens an issue if an address does not answer as it should.
+# Visits the live site every Monday, and every address on other sites that it links to.
+# It opens an issue if one does not answer as it should.
 # GitHub stops scheduled runs in a public repository after 60 days without activity.
 # If that happens, the Actions page offers a button that starts them again.
 name: Watch the live site
@@ -8,15 +9,17 @@ on:
     - cron: '17 21 * * 0' # Monday morning in Melbourne
   workflow_dispatch:
   pull_request:
-    paths: [.github/workflows/watch.yml]
+    paths: [.github/workflows/watch.yml, frontend/scripts/outside.mjs]
 
 permissions:
+  contents: read
   issues: write
 
 jobs:
   visit:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
       - name: Visit both addresses
         run: |
           failed=0
@@ -35,6 +38,13 @@ jobs:
           visit https://erolcemiloglu.com/work 200 ''
           visit https://www.erolcemiloglu.com/ 308 https://erolcemiloglu.com/
           exit $failed
+
+      - name: Visit the addresses on other sites
+        if: ${{ !cancelled() }}
+        run: |
+          node frontend/scripts/outside.mjs > gone.txt && result=0 || result=$?
+          cat gone.txt | tee -a problems.txt
+          exit $result
 
       - name: Report the fault
         if: failure() && github.event_name != 'pull_request'

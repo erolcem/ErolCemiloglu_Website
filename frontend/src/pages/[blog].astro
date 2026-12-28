@@ -3,7 +3,7 @@
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import Needs from '../components/Needs.astro';
-import { formatDay, getPosts } from '../content';
+import { formatDay, getPosts, summaryOf } from '../content';
 import Base from '../layouts/Base.astro';
 
 export const getStaticPaths = async () => ((await getPosts()).length > 0 ? [{ params: { blog: 'blog' } }] : []);
@@ -17,17 +17,18 @@ const pictures = posts.some(({ data }) => data.poster);
   <h1>{page.data.title}</h1>
   <ul class:list={['rows', 'posts', { pictures }]}>
     {
-      posts.map(({ id, data }) => (
+      posts.map((post) => ({ ...post, summary: summaryOf(post) })).map(({ id, data, summary }) => (
         <li>
           <time class="quiet" datetime={data.date.toISOString().slice(0, 10)}>{formatDay(data.date)}</time>
           {pictures && <div>{data.poster && <Image src={data.poster} alt="" width={480} height={270} fit="cover" loading="lazy" />}</div>}
           <div>
             <h2><a href={`/blog/${id}`}>{data.title}</a></h2>
-            <p>{data.summary}</p>
+            <p>{summary}</p>
           </div>
         </li>
       ))
     }
   </ul>
+  <p class="all"><a href="/feed.xml">Follow the blog by its feed</a></p>
   <Needs items={page.data.needs} />
 </Base>
