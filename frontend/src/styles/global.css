@@ -198,7 +198,7 @@ footer .contact a {
   padding-block: 0;
 }
 
-/* Home: every project by name, beside one screen that shows the chosen one. */
+/* Home: projects by name, beside one screen that shows the chosen one. */
 
 .statement {
   max-width: 36em;
@@ -706,7 +706,7 @@ th {
   .viewer {
     display: grid;
     grid-template-columns: 5fr 7fr;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
     gap: clamp(1.25rem, 5vh, 3.5rem) clamp(1.5rem, 4vw, 4rem);
   }
 
@@ -719,7 +719,7 @@ th {
   }
 
   .screen {
-    grid-area: 1 / 2 / 3 / 3;
+    grid-area: 1 / 2 / 4 / 3;
     position: sticky;
     top: 0.75rem;
     align-self: start;
@@ -892,6 +892,11 @@ th {
     order: 2;
   }
 
+  .more {
+    order: 3;
+    margin: 0;
+  }
+
   .screen .clip {
     max-width: none;
   }
@@ -919,6 +924,10 @@ th {
   /* Leaves room for the last project to reach the screen, above the footer. */
   .names li:last-child {
     min-height: calc(100lvh - var(--screen) - 11rem);
+  }
+
+  .names:has(+ .more) li:last-child {
+    min-height: calc(100lvh - var(--screen) - 12.5rem);
   }
 
   .names li > :is(h2, span) {

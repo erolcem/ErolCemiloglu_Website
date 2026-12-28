@@ -32,6 +32,8 @@ const work = defineCollection({
         end: month.optional(),
         // Position in the lists, from 1. The first is the one that Home shows when it opens.
         order: z.number(),
+        // Whether Home shows it. Work lists every project.
+        home: z.boolean().default(true),
         role: z.string().optional(),
         ...picture(image),
         // What came of it, in a few words, such as "Won the hackathon".

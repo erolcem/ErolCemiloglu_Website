@@ -2,15 +2,17 @@
 import { getEntry, render } from 'astro:content';
 import Needs from '../components/Needs.astro';
 import Viewer from '../components/Viewer.astro';
-import { getWork } from '../content';
+import { getHighlights, getWork } from '../content';
 import Base from '../layouts/Base.astro';
 
 const page = (await getEntry('pages', 'home'))!;
 const { Content } = await render(page);
+const highlights = await getHighlights();
+const more = highlights.length < (await getWork()).length;
 ---
 
 <Base description={page.data.description}>
-  <Viewer entries={await getWork()}>
+  <Viewer entries={highlights} more={more}>
     <div class="statement">
       <h1>{page.data.title}</h1>{' '}
       <Content />
