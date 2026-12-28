@@ -211,3 +211,13 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 **Reason.** Home serves as the highlights, and a short list is read more readily than a complete one.
 
 **Rejected.** A separate list of highlights, because it would have to be kept in step with the projects.
+
+## The timeline glows and keeps its bars visible
+
+**Choice.** The bars in Experience, and the bright bar of a measured result, have a white glow. An entry that still continues glows most. No bar is narrower than 10 pixels. The years stay at the top while the entries pass, and labels that would touch are left out. A phone shows the timeline as well.
+
+**Reason.** The scale grows by itself with every year, so each bar shrinks. One month on a scale of fifteen years is two pixels wide on a phone, and light around so small a mark lets the eye find it.
+
+**How.** A bar is two rectangles from the same start: one with the true width, and one of 10 pixels. The scale ends 10 pixels before the edge, so that a bar at the very end keeps its date and stays inside.
+
+**Rejected.** A coloured glow, because the only colour belongs to the footage. A pulsing glow, because movement beside text distracts from reading.
