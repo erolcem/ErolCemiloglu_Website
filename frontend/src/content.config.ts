@@ -2,7 +2,7 @@ import { defineCollection, type ImageFunction } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const month = z.string().regex(/^\d{4}(-\d{2})?$/, 'Write a year, or a year and month such as 2025-03, in quotes.');
+const month = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'Write a year, or a year and month such as 2025-03, in quotes.');
 
 // What only Erol can supply. `npm run dev` shows these; the published pages never do.
 const needs = z.array(z.string()).default([]);
@@ -17,6 +17,13 @@ const picture = (image: ImageFunction) => ({
 const described = (data: { poster?: unknown; alt?: string; caption?: string; video?: string }) =>
   data.poster ? !!(data.alt && data.caption) : !data.video;
 const undescribed = 'A picture needs `alt` and `caption` as well, and a video needs a picture.';
+
+// A year alone may stand for any of its months, so only the part that both dates give is compared.
+const inOrder = ({ start, end }: { start: string; end?: string }) => {
+  const shared = Math.min(start.length, end?.length ?? 0);
+  return !end || end.slice(0, shared) >= start.slice(0, shared);
+};
+const reversed = { message: 'The end lies before the start.', path: ['end'] };
 
 const work = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/work' }),
@@ -63,7 +70,8 @@ const work = defineCollection({
         draft: z.boolean().default(false),
         needs,
       })
-      .refine(described, undescribed),
+      .refine(described, undescribed)
+      .refine(inOrder, reversed),
 });
 
 const experience = defineCollection({
@@ -82,7 +90,8 @@ const experience = defineCollection({
         draft: z.boolean().default(false),
         needs,
       })
-      .refine(described, undescribed),
+      .refine(described, undescribed)
+      .refine(inOrder, reversed),
 });
 
 const posts = defineCollection({
