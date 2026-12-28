@@ -1,5 +1,5 @@
 ---
-// Every project by name, beside one screen that shows the chosen one. On a computer the pointer or
+// Projects by name, beside one screen that shows the chosen one. On a computer the pointer or
 // the keyboard chooses. On a phone the screen stays at the top, and the list chooses as it scrolls.
 import { pageFor, repoFor, type Work } from '../content';
 import Clip from './Clip.astro';
@@ -9,8 +9,10 @@ import Stages from './Stages.astro';
 
 interface Props {
   entries: Work[];
+  // Whether there are projects that it leaves out.
+  more?: boolean;
 }
-const { entries } = Astro.props;
+const { entries, more = false } = Astro.props;
 
 // The title leads to the project's own page, or else to its code.
 const goalFor = (entry: Work) => pageFor(entry) ?? repoFor(entry)?.url ?? entry.data.links[0]?.url;
@@ -42,6 +44,7 @@ const wordsFor = ({ data }: Work) => {
       })
     }
   </ol>
+  {more && <p class="more"><a href="/work">All projects</a></p>}
   <div class="screen">
     {
       entries.map((entry, index) => {

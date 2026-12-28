@@ -203,3 +203,11 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 **Choice.** The site offers no CV. Erol gives one only when asked for it.
 
 **Reason.** The pages already say what a CV would say, and a second account of the same facts would have to be kept in step with them.
+
+## Home shows a choice of projects
+
+**Choice.** Each project may be left off Home, while Work lists all of them. A project appears on Home unless it says otherwise. If none is chosen, Home shows the first.
+
+**Reason.** Home serves as the highlights, and a short list is read more readily than a complete one.
+
+**Rejected.** A separate list of highlights, because it would have to be kept in step with the projects.

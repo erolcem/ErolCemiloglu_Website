@@ -11,6 +11,5 @@ export const site = z
     linkedin: z.url({ protocol: /^https$/ }),
     // While either of these is missing, no page mentions it.
     email: z.email().optional(),
-    cv: z.string().regex(/^\/[^/]+\.pdf$/, 'Name a PDF file in public/, such as /cv.pdf.').optional(),
   })
   .parse(details);

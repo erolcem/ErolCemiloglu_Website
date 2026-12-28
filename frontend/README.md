@@ -24,7 +24,7 @@ Every text is a file under `src/content/`. Edit the file on GitHub or on your co
 | A position, a degree, some teaching or a paper, with `website` if the organisation's name should link to its home page, and a picture or a video as for a project | `src/content/experience/` |
 | A blog post | `src/content/posts/` |
 | The heading, the description and the text of a page. The menu takes its words from the headings | `src/content/pages/` |
-| Your name, role, email address, CV, GitHub and LinkedIn | `src/content/site.json` |
+| Your name, role, email address, GitHub and LinkedIn | `src/content/site.json` |
 
 A picture or a video can stand between the paragraphs of any text, alone on its line: `![What it shows](../../assets/media/name.mp4 "The caption")`. The words that say what it shows are required, and the caption is optional.
 
@@ -33,7 +33,7 @@ The menu names the blog, and `/blog` and the feed at `/feed.xml` exist, once a p
 ## To add a project
 
 1. Make a file in `src/content/work/` with a short name. The name becomes the permanent address, so `robot-gripper.md` appears at `/work/robot-gripper`.
-2. Begin with the four fields that every project needs. It then appears by name on Home and as a row on Work:
+2. Begin with the four fields that every project needs. It then appears by name on Home, unless you set `home: false`, and as a row on Work:
 
    ```yaml
    ---
@@ -48,6 +48,7 @@ The menu names the blog, and `/blog` and the feed at `/feed.xml` exist, once a p
 
    | Field | What it does |
    | --- | --- |
+   | `home` | With `home: false`, the project stands on Work but not on Home. Without it, Home shows the project. |
    | `result` | States the outcome in a few words. |
    | `measure` | Draws a measured result as bars to scale. Where the unit is `s` and no value is over 60, each bar fills in the time that it measures. `voice-controlled-handover.md` has an example. |
    | `stages` | Draws the parts of a system in order. |
@@ -58,7 +59,7 @@ The menu names the blog, and `/blog` and the feed at `/feed.xml` exist, once a p
 
 4. Write below the second `---`, or fill in one of the three parts above, to give the project a page of its own. Answer the same questions as the others: the problem, what you did, what governed the design, what you rejected and what resulted.
 
-Home names every project by `order` and opens with the first. The screen beside the names shows a project's picture, or its `result` or the name of its repository if it has none.
+Home names its projects by `order` and opens with the first. The screen beside the names shows a project's picture, or its `result` or the name of its repository if it has none.
 
 A project marked `draft: true` stays off the site. This repository is public, however, so anybody can read a draft here. Nothing confidential belongs in it.
 

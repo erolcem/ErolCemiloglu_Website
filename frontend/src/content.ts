@@ -10,6 +10,13 @@ const shown = ({ data }: { data: { draft: boolean } }) => import.meta.env.DEV ||
 export const getWork = async () =>
   (await getCollection('work', shown)).sort((a, b) => a.data.order - b.data.order);
 
+// The projects that Home shows. If none is chosen, the first still stands there, so that Home is never empty.
+export async function getHighlights() {
+  const work = await getWork();
+  const chosen = work.filter(({ data }) => data.home);
+  return chosen.length > 0 ? chosen : work.slice(0, 1);
+}
+
 export const getExperience = async () =>
   (await getCollection('experience', shown)).sort((a, b) => b.data.start.localeCompare(a.data.start));
 
