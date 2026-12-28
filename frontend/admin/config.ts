@@ -115,7 +115,7 @@ export const config: CmsConfig = {
         text('title', 'Title'),
         { name: 'summary', label: 'Summary', widget: 'text', maxlength: 200, hint: 'One or two sentences on what it is.' },
         ...dates,
-        { name: 'order', label: 'Position in the list', widget: 'number', value_type: 'int', min: 1, default: 100, hint: 'The first is the one that Home shows when it opens.' },
+        { name: 'order', label: 'Position in the list', widget: 'number', value_type: 'float', step: 'any', default: 100, hint: 'The first is the one that Home shows when it opens.' },
         { name: 'home', label: 'Show on Home', widget: 'boolean', default: true, ...optional, hint: 'Turn this off to leave the project off Home. Not set counts as on. Work lists every project.' },
         ...picture,
         text('role', 'Your role', { ...optional, on_demand: true }),
