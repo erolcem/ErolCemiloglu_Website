@@ -4,11 +4,11 @@ import { announceChoice } from './shown';
 
 const names = [...document.querySelectorAll<HTMLElement>('.names li')];
 const panels = [...document.querySelectorAll<HTMLElement>('.panel')];
-const list = document.querySelector<HTMLElement>('.names')!;
 const screen = document.querySelector<HTMLElement>('.screen')!;
 // The same width as in global.css.
 const wide = matchMedia('(min-width: 50rem)');
 const REST = 80; // milliseconds for which the pointer must stay, so that crossing the list changes nothing
+const ARRIVED = 60; // pixels below the screen at which the next name counts as having reached it
 
 let chosen = 0;
 function choose(index: number) {
@@ -29,14 +29,10 @@ names.forEach((name, index) => {
   name.addEventListener('click', () => choose(index));
 });
 
+// On a phone the project whose name has reached the screen is the one that it shows.
 function follow() {
   if (wide.matches) return;
-  const top = screen.getBoundingClientRect().bottom;
-  const box = list.getBoundingClientRect();
-  const room = innerHeight - top;
-  // The line that chooses moves down the page with the reader, so that the last projects reach it too.
-  const share = Math.min(1, Math.max(0, (top - box.top) / Math.max(1, box.height - room)));
-  const line = top + 24 + share * (room - 48);
+  const line = screen.getBoundingClientRect().bottom + ARRIVED;
   choose(Math.max(0, names.findLastIndex((name) => name.getBoundingClientRect().top <= line)));
 }
 addEventListener('scroll', follow, { passive: true });
