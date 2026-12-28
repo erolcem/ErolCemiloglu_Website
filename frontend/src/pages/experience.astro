@@ -19,7 +19,8 @@ function moment(value: string, end = false) {
   return year + (month - (end ? 0 : 1)) / 12;
 }
 const first = Math.floor(Math.min(...entries.map(({ data }) => moment(data.start))));
-const last = Math.ceil(now);
+// It reaches the present year, or further if an entry begins or ends later.
+const last = Math.ceil(Math.max(now, ...entries.map(({ data }) => moment(data.end ?? data.start, true))));
 const years = Array.from({ length: last - first }, (_, index) => first + index);
 const place = (value: number) => ((value - first) / (last - first)) * 100;
 
@@ -29,7 +30,8 @@ const label = (index: number, most: number) =>
 
 const bar = ({ start, end }: { start: string; end?: string }) => {
   const x = place(moment(start));
-  return { x: `${x}%`, width: `${place(end ? moment(end, true) : now) - x}%` };
+  // An entry that is still to begin, with no end, has only the least width.
+  return { x: `${x}%`, width: `${Math.max(0, place(end ? moment(end, true) : now) - x)}%` };
 };
 ---
 
@@ -49,7 +51,7 @@ const bar = ({ start, end }: { start: string; end?: string }) => {
             <Needs items={data.needs} />
           </div>
           {/* The second rectangle has a fixed width, so that a short entry stays visible on a long scale. */}
-          <div class:list={['when', !data.end && 'going']} aria-hidden="true">
+          <div class:list={['when', !data.end && moment(data.start) < now && 'going']} aria-hidden="true">
             <svg>
               <rect {...bar(data)} height="100%" />
               <rect x={bar(data).x} width="10" height="100%" />
