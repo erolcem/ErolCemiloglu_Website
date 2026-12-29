@@ -1,6 +1,6 @@
 ---
 title: A summary of my research paper
-summary: AI-assisted voice control in human–robot collaboration
+summary: AI-assisted voice control in human–robot collaboration - 5 min read
 date: "2026-12-29"
 poster: ../../assets/media/voice-controlled-handover.jpg
 alt: A person in a motion-capture suit works at a scaffold frame while a robot arm on a mobile base brings a white pipe
