@@ -35,7 +35,7 @@ Everybody did this twice, once with the control robot and once with the voice as
 
 ## Conclusion: LLMs had benefits
 
-People stood ready for about 15 seconds before each handover for the assistant instead of 25. The time fell for everybody we could measure. Which was a marker of greater safety perception. And participants also felt that the work went better in the questionnaires that followed. 
+People stood ready for about 15 seconds before each handover for the assistant instead of 25. The time fell for everybody we could measure, which we took as a sign that they felt safer. And participants also felt that the work went better in the questionnaires that followed. 
 
 
 ## And surprises?
