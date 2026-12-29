@@ -13,6 +13,6 @@ video: ../../assets/media/hpc-workshops-2025.mp4
 
 As technical lead from June 2025, I led the technical branch, directed its high-performance computing projects and managed several dozen members. I also ran recruitment, from the interviews to the induction of new members.
 
-Before that, I was a project manager. I managed a project to [simulate a fluid in real time](/work/fluid-simulation) in C++, and then one to [turn brain signals into robot commands](/work/eeg-robot-arm), which was funded by a grant from Motorola.
+Before that, I was a project manager. I managed a project to [simulate a fluid in real time](/work/fluid-simulation) in C++, and then one to [turn brain signals into robot commands](/work/eeg-robot-arm), which was funded by a grant from the [Motorola Solutions Foundation](https://www.motorolasolutions.com/en_xa.html).
 
-In March 2025, I also taught C, computer architecture, memory and the CMake build system to undergraduates in a three-week series of workshops. The larger series of 2026 has its own entry on this page.
+In March 2025, I also taught C, computer architecture, memory and the CMake build system to undergraduates in a three-week series of workshops.
