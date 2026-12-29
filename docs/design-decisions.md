@@ -184,9 +184,9 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 
 ## A feed, and posts tied to projects
 
-**Choice.** The blog has a feed. A post may name one project, and the two pages then link to each other.
+**Choice.** The blog has a feed at `/feed.xml`. Every page announces it in its head, and none shows a link to it. A post may name one project, and the two pages then link to each other.
 
-**Reason.** A feed lets somebody follow the blog without giving an address. A finished project can go on gaining evidence through later posts.
+**Reason.** A feed lets somebody follow the blog without giving an address. A finished project can go on gaining evidence through later posts. A visible link would lead most visitors to a page of code, whereas a feed reader finds the feed from the address of the site.
 
 **Rejected.** A newsletter, because it would mean keeping other people's addresses.
 
