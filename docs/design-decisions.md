@@ -221,3 +221,11 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 **How.** A bar is two rectangles from the same start: one with the true width, and one of 10 pixels. The scale ends 10 pixels before the edge, so that a bar at the very end keeps its date and stays inside.
 
 **Rejected.** A coloured glow, because the only colour belongs to the footage. A pulsing glow, because movement beside text distracts from reading.
+
+## Experience is ordered by when things ended
+
+**Choice.** What still continues comes first, and then what ended last. Of two entries that ended together, the one that began later comes first.
+
+**Reason.** A long position that ended recently says more about the present than a short one that began later and ended long ago.
+
+**Rejected.** The order by start, which was used at first, because it put a position held until recently beneath short ones that were already over.

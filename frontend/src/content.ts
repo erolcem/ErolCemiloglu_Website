@@ -17,8 +17,13 @@ export async function getHighlights() {
   return chosen.length > 0 ? chosen : work.slice(0, 1);
 }
 
+// What still continues comes first, and then what ended last. A year alone counts as its last month,
+// and of two entries that ended together the one that began later comes first.
+const ending = (end?: string) => (!end ? '9999-12' : end.length === 4 ? `${end}-12` : end);
 export const getExperience = async () =>
-  (await getCollection('experience', shown)).sort((a, b) => b.data.start.localeCompare(a.data.start));
+  (await getCollection('experience', shown)).sort(
+    (a, b) => ending(b.data.end).localeCompare(ending(a.data.end)) || b.data.start.localeCompare(a.data.start),
+  );
 
 export const getPosts = async () =>
   (await getCollection('posts', shown)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
