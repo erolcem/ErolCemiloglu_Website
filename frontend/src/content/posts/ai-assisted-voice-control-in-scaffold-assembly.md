@@ -53,7 +53,7 @@ One marker of trust therefore improved significantly while the questionnaire rep
 
 ## A deeper question
 
-This is where this study opens a deeper and more complex discussion. There is still a noticeable research gap in studying perceived safety and effectiveness together. After all, a robot needs both to be of real use, and studies are still emerging on how to determine them by anything beyond a questionnaire.
+This is where this study opens a deeper and more complex discussion. That there is still a noticeable research gap in studying perceived safety and effectiveness together. After all, a robot needs both to be of real use, and studies are still emerging on how to determine them by anything beyond a questionnaire.
 
 Questionnaires are useful and well standardised, but they look back on a task retroactively. They tend to treat trust reductively when in reality it is something that shifts from moment to moment.
 
