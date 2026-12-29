@@ -1,0 +1,13 @@
+---
+title: Construction worker, then independent contractor
+organisation: Eternity Dental, Melbourne
+section: Positions
+start: "2023-12"
+end: "2024-06"
+---
+
+I first helped to renovate a dental clinic under a supervisor, where I did carpentry, framing, tiling, sanding and painting. 
+
+From March 2024, I worked as an independent contractor, where a trainee I managed and I did the framing, glazing, sanding and painting.
+
+Doing this work by hand has provided my current perspective and insight on building robots for construction.
