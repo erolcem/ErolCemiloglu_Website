@@ -7,6 +7,7 @@ alt: A person in a motion-capture suit works at a scaffold frame while a robot a
 caption: The robot fetches a pipe and brings it to the scaffold, where a person is ready to fix it in place.
 video: ../../assets/media/voice-controlled-handover.mp4
 project: voice-controlled-handover
+draft: true
 ---
 
 I wrote this paper with Tanghan Jiang and Yihai Fang at Monash University. Whilst you can [read it in full](https://doi.org/10.22260/ISARC2026/0132) or [watch Tanghan present it](https://www.youtube.com/watch?v=VsCnxlAE23w) in 12 minutes, this post provides a brief explanation.
