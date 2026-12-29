@@ -1,7 +1,7 @@
 import { z } from 'astro/zod';
 import details from './content/site.json';
 
-// Facts that appear on every page. They live in src/content/site.json, where the form can edit them.
+// Facts that appear on every page. They live in src/content/site.json, where the board can edit them.
 export const site = z
   .strictObject({
     name: z.string().min(1),

@@ -2,17 +2,9 @@
 
 The public website: plain pages, built with [Astro](https://astro.build) from Markdown files. It has no database, and visitors meet no sign-in.
 
-## To edit with the form
+## To edit from the board
 
-Open `/admin` on the site, on a phone or a computer. The form writes the files that the rest of this page describes.
-
-1. The first time on each device, sign in with a GitHub token that reaches this repository alone. The form links to the page that creates one.
-2. Choose **New**, or an entry that exists. The form covers projects, posts, experience, the pages and the details at the foot of the site. For the opening of an entry, choose a video twice: first under Picture, which takes a still from it, and then under Video, which makes it small and silent. Within a text, use **Insert**. Every way removes the place and time of the recording before anything leaves the device.
-3. **Save** opens a pull request, which is built and checked, with a preview. **Publish** merges it, and the site rebuilds itself.
-
-The form on a preview is a trial. It asks for no sign-in, and keeps its changes in that browser.
-
-`npm run admin` opens the form on your computer, where Chrome can edit the files of your own copy without a token.
+Erol edits the site from a private board, which is a program of its own in another repository. It writes the files that the rest of this page describes straight to `master`, and it makes a video small, silent and free of its place and time before anything leaves the device. The site then builds, examines and publishes itself. If the examination fails, the previous version stays online.
 
 ## To change the words by hand
 
