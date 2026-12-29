@@ -11,4 +11,6 @@ video: ../../assets/media/hpc-workshops-2026.mp4
 website: https://deepneuron.org/
 ---
 
-I led [a series of six workshops](https://www.linkedin.com/posts/thats-a-wrap-on-our-c-accelerated-ugcPost-7457612994949332992-0oW2/) for more than 100 undergraduates. I lectured in three of them, on C++, computer architecture and high-performance computing. I organised the other three and assisted in teaching them, with NVIDIA and with two Australian supercomputing centres, the National Computational Infrastructure and Pawsey.
+I led [a series of six workshops](https://www.linkedin.com/posts/thats-a-wrap-on-our-c-accelerated-ugcPost-7457612994949332992-0oW2/) for more than 100 undergraduates. I lectured in three of them, on C++, computer architecture and high-performance computing. 
+
+I organised the latter three and assisted in teaching them, with NVIDIA and with two Australian supercomputing centres, the National Computational Infrastructure and Pawsey. Which taught fundamentals to accelerated computing.
