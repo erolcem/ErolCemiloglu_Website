@@ -4,6 +4,7 @@ organisation: Monash University
 section: Education
 start: "2022"
 end: "2025"
+website: https://www.monash.edu/
 ---
 
 I took a minor in chemical engineering, in micro and nano technologies.
