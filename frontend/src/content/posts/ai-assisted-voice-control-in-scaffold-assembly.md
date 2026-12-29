@@ -9,62 +9,58 @@ video: ../../assets/media/voice-controlled-handover.mp4
 project: voice-controlled-handover
 ---
 
-I co-wrote this paper with Tanghan Jiang and Yihai Fang at Monash University. Whilst you can [read it in full](https://doi.org/10.22260/ISARC2026/0132) or [watch Tanghan present it](https://www.youtube.com/watch?v=VsCnxlAE23w) in 12 minutes, this post provides a brief explanation.
+I co-wrote this paper with Tanghan Jiang and Yihai Fang at Monash University. Whilst you can [read it in full](https://doi.org/10.22260/ISARC2026/0132) or [watch Tanghan present it](https://www.youtube.com/watch?v=VsCnxlAE23w) in 12 minutes, this post provides a brief summary.
 
-As robots are incorporated into more and more fields within construction, we continue to learn of practical bottlenecks to their adoption. One of the biggest has been that a robot cannot understand staff who have no technical training. Could large language models, have inferences that a robot can act on, such that safety and effectiveness improve significantly?
+As robots are incorporated into more and more fields within construction, we continue to find practical bottlenecks to their adoption. An evergreen challenge has been that a robot cannot understand staff who have no technical training. Could large language models provide inferences that a robot can act on, such that safety and effectiveness improve significantly?
 
 
 ## Building an intelligent robot
 
-We incorporated a large language model directly into the robot's software, which workers a more natural way to control it, and compared this with the same robot without a voice. The assistant announced what the robot was doing, and we limited its control to four actions:
+We incorporated a large language model directly into the robot's software, which provided a more natural way to control it, and compared this with the same robot without a voice. The assistant announced what the robot was doing, and we limited its control to four actions:
 
 - **Pause** stopped the robot where it was.
 - **Resume** let it carry on.
 - **Slower** reduced its speed by a step.
 - **Faster** raised its speed by a step.
 
-The robot obeyed nothing beyond these four, and better yet, nobody had to recite them exactly. The model could infer them from many other commands and comments.
+The robot obeyed nothing beyond these four, and better yet, nobody had to recite them exactly. The model could infer them from anything spoken.
 
 
 ## The experiment
 
-25 people each assembled part of a small scaffold with the robot. A robot arm on a mobile base fetched four pipes, one at a time, and held each in position at the frame while the participant tightened the clamps with a spanner. While the robot went back for the next pipe, the participant attached further clamps, so that there was always work to do.
+21 people each assembled part of a small scaffold with the robot. A robot arm on a mobile base fetched four pipes, and held each in position at the frame while the participant tightened the clamps. 
 
-Everybody did this twice, once with the ignorant robot and once with the voice assistant.  We recorded the movement of the person and the robot, and each participant answered a questionnaire after each round.
-
-![A robot arm holds a white pipe against a scaffold frame, above a person who is crouching beside it](../../assets/media/scaffold-handover.jpg "One handover. The bands on the person's head and arms hold sensors that record movement.")
+Everybody did this twice, once with the control robot and once with the voice assistant.  We recorded the movement of the person and the robot, and each participant answered a questionnaire after each round.
 
 
-## LLMs had benefits
+## Conclusion: LLMs had benefits
 
-People stood ready for about 15 seconds before each handover instead of 25. And participants also felt that the work went better in the questionnaires that followed. 
+People stood ready for about 15 seconds before each handover for the assistant instead of 25. And a reduction held true for every single experiment. Which was a marker of greater safety perception. And participants also felt that the work went better in the questionnaires that followed. 
 
 
-## And surprises
+## And surprises?
 
 Their workload score rose from 43 to 61 out of 100, chiefly because they felt pressed for time. There was also an incentive to be the fastest, which may have added to that pressure.
 
-The conclusion seemed to be a trade. The voice made the work smoother and safer in some aspects, but it was also met with a greater cognitive load, so there may be a downside to leaving too much control to a co-worker that speaks.
+The conclusion seemed to be a trade. The voice made the work smoother and more trusted in some aspects, but it was also met with a greater cognitive load, so there may be a downside to leaving too much control to a co-worker that speaks.
 
 
-## Dont look at a person's mouth, look at their eyes
+## Actions speak louder than words
 
-There is a second surprise in the results, when we asked people how safe they felt and how far they trusted the robot, their answers hardly changed. Yet the way they moved did change. They stopped bracing so early for each handover, which we read as greater confidence in what the robot was about to do.
+There is a second surprise in the results, when we asked people how safe they felt and how much they trusted the robot, their answers hardly changed. Yet the way they moved did change. They stopped bracing so early for each handover, which we read as greater confidence in what the robot was about to do.
 
-One marker of trust therefore improved significantly while the questionnaire reported almost nothing. Somebody who looked at the questionnaire alone could conclude that trust had hardly changed at all.
+One marker of trust therefore improved significantly while the questionnaire reported almost nothing. Thus, somebody who looked at the questionnaire alone might conclude that trust had hardly changed at all.
 
-## The deeper question
+## A deeper question
 
-This is where this study opens a deeper and more complex discussion about robot safety, efficiency and practicality. There is quite a research gap in studying perceived safety and effectiveness together. As a robot needs both to be of real use, and studies are still emerging on how to determine them by anything beyond a questionnaire.
+This is where this study opens a deeper and more complex discussion. In that, there is still a noticeable research gap in studying perceived safety and effectiveness together. After all, a robot needs both to be of real use, and studies are still emerging on how to determine them by anything beyond a questionnaire.
 
-Questionnaires are useful and well tested, but they look back on a task after it has ended, and they tend to treat trust as a fixed trait when it is something that shifts from moment to moment and shows in how people behave.
+Questionnaires are useful and well standardised, but they look back on a task retroactively. They are tend to treat trust reductively when in reality it is something that shifts from moment to moment.
 
-We therefore looked for signs in how people moved, and considered three:
+We therefore researched signs in how people moved, and considered three:
 
 - **Reaction time** is how long a person stood ready before the robot released the pipe. A shorter time suggests that they trusted its timing and did not feel the need to prepare early.
-- **Attention** is how much of the time a person's head was turned towards the robot's gripper. Somebody who trusts a robot should need to watch it less. It fell with the voice, but only 11 recordings could be used and the change was not statistically significant.
+- **Attention** is how much of the time a person's head was turned towards the robot's gripper. Somebody who trusts a robot should need to watch it less. It did fall with the voice assistant, but the change was not statistically significant, so we draw no conclusion from it.
 - **Distance** is how much room a person leaves between themselves and the robot. We did not use it, because our participants were stationary while they worked.
 
-Studies like this ask whether there is an objective and efficient way to learn if a robot will be both trusted and effective when it works with a human. That would be an important tool, since it could rapidly show how prototypes in these emerging fields actually function.
-
-It matters because safety and usefulness can pull against each other. Safety is essential, yet a robot so cautious that it keeps stopping for false alarms becomes a detriment to the work, and this is possibly one reason for the slow adoption of robots today. Finding the right balance depends on having appropriate ways to measure it, and that is the ultimate question that this research leaves us with.
+Safety and usefulness can pull against each other. A robot must not harm the person beside it, yet one so cautious that it halts at every false alarm will soon stand unused in a corner.  Perhaps this is one reason why so few have found their way onto our building sites. Somewhere between the balance of safety and efficiency is a robot that people will both trust and want to work with, but to find it, we must first learn to recognise trust when we see it. Our participants did not tell us that they trusted the robot more. They simply stopped bracing for it. What else might people be telling us without saying a word?
