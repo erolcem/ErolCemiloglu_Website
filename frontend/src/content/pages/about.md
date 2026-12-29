@@ -1,14 +1,14 @@
 ---
 title: About
-description: About Erol Cemiloglu, a robotics and systems engineer in Melbourne, with the subjects studied, the work so far and the languages spoken.
-needs:
-  - What kind of robotics you mean to build, and why. The employers in the study liked this page best, so it repays the effort.
-  - What brought you to engineering.
-  - A photograph, if you want one.
+description: About Erol Cemiloglu, a robotics and systems engineer in Melbourne, with a general introduction on him as well as contact details.
 ---
 
-I am a robotics and systems engineer in Melbourne. I studied electrical and computer systems engineering at Monash University, with a minor in chemical engineering, and then completed a master's degree there.
+I am a robotics and systems engineer based in Melbourne. 
 
-Most of my work has been with robot arms and with the software and signals that drive them. I have also taught programming and high-performance computing to undergraduates, and led the technical branch of a student team.
+I graduated with a bachelors of electrical and computer systems engineering at Monash University, with a minor in chemical engineering, and continued the major into a master's degree there.
 
-I speak English and Turkish, and I am learning Japanese.
+Most of my work and present direction revolve around physical robots and their system's firmware/software tech stacks, including sensory, actuation, signals/communications and intelligence. My interest is these robots' usage in practical labour, especially in complex manual fields. 
+
+I also have great interests in presentation/marketing and public speaking. I have taught programming and high-performance computing workshops to undergraduates, and led the technical branch of Monash Deep Neuron. 
+
+I am fluent in Turkish. For contact details and sites please see the bottom of the page.
