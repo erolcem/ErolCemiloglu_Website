@@ -1,5 +1,5 @@
 // Writes the smaller AV1 copy of every video that lacks one: npm run av1. It needs ffmpeg.
-// Run it after adding a video by hand or by the form. Until then the site shows the plain video.
+// Run it after adding a video by hand or from the board. Until then the site shows the plain video.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, globSync, mkdirSync, renameSync, rmSync, statSync } from 'node:fs';
 import { smallerCopy } from '../src/videos.mjs';

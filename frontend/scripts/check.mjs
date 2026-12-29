@@ -10,8 +10,7 @@ const DIST = 'dist';
 const MAX_FILE_MB = 3;
 const problems = [];
 
-// The editing form in dist/admin is a program of its own, which no visitor is led to.
-const files = globSync(`${DIST}/**/*`).filter((file) => statSync(file).isFile() && !file.startsWith(join(DIST, 'admin')));
+const files = globSync(`${DIST}/**/*`).filter((file) => statSync(file).isFile());
 const pages = files.filter((file) => file.endsWith('.html'));
 const config = JSON.parse(readFileSync('vercel.json', 'utf8'));
 const origin = /site: '(.+?)'/.exec(readFileSync('astro.config.mjs', 'utf8'))[1];

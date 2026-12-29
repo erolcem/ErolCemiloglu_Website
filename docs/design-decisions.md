@@ -100,19 +100,19 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 
 **Rejected.** A separate list of smaller pieces, which is where they were at first, because each would have had to be rewritten to be promoted.
 
-## The form writes the same files
+## The board is the only editor
 
-**Choice.** The form at `/admin` is [Sveltia CMS](https://sveltiacms.app), built from its package and served by this site. It runs in the editor's browser and writes to GitHub with a token that its owner creates for this repository alone. Every change is a pull request first.
+**Choice.** The site is edited from Erol's private board, which writes these same files to GitHub. The board is a separate program with its own sign-in, and the site holds no editor.
 
-**Reason.** Adding a project becomes as easy as with a database, yet no server is added that could fail, and no other company can write to the repository. A pull request means that a change is checked before anybody sees it.
+**Reason.** Adding a project is as easy as with a database, yet the pages depend on no server. One editor means one place to learn and one to maintain, and every page of the site now has the same strict browser rules.
 
-**Cost.** The token stays in the browser of each device that is used, so a lost device means revoking it on GitHub. The page `/admin` also needs looser style rules than the rest, which is why `vercel.json` gives it a policy of its own.
+**Cost.** A change from the board goes straight to `master`, without a pull request. The build examines it before it is published, and a faulty change leaves the previous version online.
 
-**Rejected.** Pages CMS, because it needs either a server and a database here or a company with write access. A database, because the pages would then depend on it.
+**Rejected.** Sveltia CMS, a form that this site served at `/admin` until the board had published a picture and a clip. Keeping both would have meant two editors to keep in step, a second token, and looser rules for one page. Pages CMS, because it needs either a server and a database here or a company with write access. A database, because the pages would then depend on it.
 
 ## Recordings are cleaned before they leave the device
 
-**Choice.** `admin/video.ts` makes a chosen video small, silent and free of hidden data before the form receives it. The build refuses a picture or a video that still holds such data.
+**Choice.** The board makes a chosen video small, silent and free of hidden data before it sends it. The build refuses a picture or a video that still holds such data.
 
 **Reason.** A phone writes the place of recording into the file. A public repository keeps everything that ever enters it, so cleaning a file during the build would come too late.
 
@@ -152,11 +152,11 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 
 ## Everything on a page can be edited
 
-**Choice.** Every sentence that is about Erol stands in a file under `src/content/`, and the form offers all of them. Only the labels of the layout, such as "When" and "Built with", remain in the code.
+**Choice.** Every sentence that is about Erol stands in a file under `src/content/`, and the board offers all of them. Only the labels of the layout, such as "When" and "Built with", remain in the code.
 
 **Reason.** Improving a sentence should never require a programmer.
 
-**Rejected.** Pages assembled freely from blocks in the form, because the layout would then depend on every edit.
+**Rejected.** Pages assembled freely from blocks, because the layout would then depend on every edit.
 
 ## The blog appears with its first post
 
@@ -165,14 +165,6 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 **Reason.** An empty section makes a site look abandoned.
 
 **Rejected.** Comments, tags and counts of readers, because each needs either a server or upkeep, and a few posts gain nothing from them.
-
-## The form lets go of its database when it is out of sight
-
-**Choice.** A tab with the form closes its connection to the browser's database as soon as the tab is hidden, and opens it again when it is next needed (`frontend/admin/storage.ts`).
-
-**Reason.** A phone suspends hidden tabs. A suspended tab that still held the database kept every other tab waiting, and the form stopped with "Timed out opening the database".
-
-**Rejected.** Asking for one tab only, because the next forgotten tab would bring the error back.
 
 ## A place for one's own part and for what went wrong
 
@@ -196,7 +188,7 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 
 **Reason.** Four of the first seven videos lose between 40 and 70 per cent of their size, so that readers on a phone load less.
 
-**Rejected.** Making the copies whenever the site is built, because the host has no program for it. A video added by the form therefore appears without a copy at first, and loses nothing else by it.
+**Rejected.** Making the copies whenever the site is built, because the host has no program for it. A video added from the board therefore appears without a copy at first, and loses nothing else by it.
 
 ## No CV on the site
 
