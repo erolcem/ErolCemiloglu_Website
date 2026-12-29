@@ -7,3 +7,5 @@ end: "2026-11"
 needs:
   - The exact name of the degree.
 ---
+
+Certificate link pending
