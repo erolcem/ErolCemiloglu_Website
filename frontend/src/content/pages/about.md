@@ -5,7 +5,7 @@ description: About Erol Cemiloglu, a robotics and systems engineer in Melbourne,
 
 I am a robotics and systems engineer based in Melbourne. 
 
-End of 2026, I graduated with a bachelor's degree in electrical and computer systems engineering at Monash University, with a minor in chemical engineering, and continued the major into a master's degree there.
+I graduated with a bachelor's degree in electrical and computer systems engineering at Monash University, with a minor in chemical engineering, and continued the major into a master's degree there.
 
 Most of my work and present direction revolve around physical robots and their firmware and software, including sensing, actuation, communications and intelligence. My interest is these robots' usage in practical labour, especially in construction fields. 
 
