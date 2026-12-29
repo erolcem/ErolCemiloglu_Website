@@ -2,7 +2,7 @@
 title: Technical lead
 organisation: Monash DeepNeuron, a student team at Monash University
 section: Positions
-start: "2022-09"
+start: "2023-09"
 end: "2026-06"
 ---
 
