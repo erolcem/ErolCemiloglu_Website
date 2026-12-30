@@ -3,7 +3,7 @@ title: A self-hosted language model
 summary: A language model that runs on a free graphics processor in the cloud and answers Python programs on my own computer.
 start: "2025-11"
 end: "2026-01"
-order: 3
+order: 5.5
 poster: ../../assets/media/self-hosted-language-model.jpg
 alt: A terminal shows a conversation in which the model questions a student about operational amplifiers
 caption: The study program in its tutor mode. The model checks each answer and asks the next question, and the waiting time is shown as it was.
@@ -21,7 +21,6 @@ tools: [Python, Ollama, Qwen 2.5, Google Colab, ngrok, ROS 2]
 links:
   - label: Repo
     url: https://github.com/erolcem/LLM_API
-draft: true
 ---
 
 ## The project
