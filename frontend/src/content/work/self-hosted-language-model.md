@@ -18,7 +18,10 @@ stages:
     detail: The reply comes back and joins the conversation.
 video: ../../assets/media/self-hosted-language-model.mp4
 tools: [Python, Ollama, Qwen 2.5, Google Colab, ngrok, ROS 2]
-repo: erolcem/LLM_API
+links:
+  - label: Repo
+    url: https://github.com/erolcem/LLM_API
+draft: true
 ---
 
 ## The project
