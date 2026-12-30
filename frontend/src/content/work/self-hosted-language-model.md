@@ -21,6 +21,7 @@ tools: [Python, Ollama, Qwen 2.5, Google Colab, ngrok, ROS 2]
 links:
   - label: Repo
     url: https://github.com/erolcem/LLM_API
+home: false
 ---
 
 ## The project
