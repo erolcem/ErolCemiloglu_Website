@@ -4,7 +4,7 @@ summary: A fluid simulator written in C++ accelerated from the Navier-Stokes equ
 role: Project manager and technical member, Monash DeepNeuron
 start: "2023-11"
 end: "2024-10"
-order: 3
+order: 6
 poster: ../../assets/media/fluid-simulation.jpg
 alt: Pale smoke curls and spreads across a dark square
 caption: A recording of the simulator. The fluid carries the smoke away and folds it over.
@@ -31,7 +31,7 @@ The Navier-Stokes equations describe how a fluid moves, and they have no general
 
 ## My contributions
 
-I managed the project and wrote the first version of the solver: the diffusion and transport of the smoke, and then the velocity and pressure steps. I also worked on the boundaries, where the fluid meets the walls, and on building the program under Windows. Kevin Duignan built the solver into the program, and Ahnaf Masud corrected the velocity step. Aydin Ficker and Harper Jones built most of the display and the controls.
+I [managed the project](/experience#deepneuron-technical-lead) and wrote the first version of the solver: the diffusion and transport of the smoke, and then the velocity and pressure steps. I also worked on the boundaries, where the fluid meets the walls, and on building the program under Windows. Kevin Duignan built the solver into the program, and Ahnaf Masud corrected the velocity step. Aydin Ficker and Harper Jones built most of the display and the controls.
 
 ## Result
 

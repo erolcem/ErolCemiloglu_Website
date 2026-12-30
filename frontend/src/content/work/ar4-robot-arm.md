@@ -3,7 +3,7 @@ title: Building an AR4 robot arm
 summary: I built a robot arm with six axes by hand, which took 3D printing, mechanical assembly, soldering, wiring and the testing of its joints.
 start: "2026-02"
 end: "2026-02"
-order: 4
+order: 2
 poster: ../../assets/media/ar4-robot-arm.jpg
 alt: A metal robot arm stands on a wooden board beside its wiring and a laptop that shows the control program
 caption: The arm moves on the bench in February 2026.
@@ -28,7 +28,7 @@ needs:
 
 ## The hardware
 
-I built this arm from parts to movement. I 3D printed parts, assembled the structure and its six joints, soldered the electronics, and wired the motors to their controller.
+I built this arm from parts to movement, as part of [my work at MindPerfect](/experience#mindperfect-engineer). I 3D printed parts, assembled the structure and its six joints, soldered the electronics, and wired the motors to their controller.
 
 ## Testing and diagnosis
 

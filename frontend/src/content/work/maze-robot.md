@@ -3,7 +3,7 @@ title: "Hackathon: A maze-solving robot"
 summary: Our team built it for a hackathon held by SMEE engineering society at Monash University.
 start: "2023-08"
 end: "2023-08"
-order: 8
+order: 7
 result: Won the hackathon
 poster: ../../assets/media/maze-robot-team.webp
 alt: My team and the robot we built.

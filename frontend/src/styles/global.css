@@ -662,6 +662,7 @@ th {
 }
 
 .life li {
+  scroll-margin-top: 2.5rem; /* A link to an entry must not leave its title beneath the years. */
   display: grid;
   gap: 1.25rem var(--gap);
   padding-block: 1.25rem;
