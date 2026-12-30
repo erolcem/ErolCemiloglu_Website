@@ -42,7 +42,7 @@ const bar = ({ start, end }: { start: string; end?: string }) => {
   <ol class="life">
     {
       entries.map(({ entry, data, Content }) => (
-        <li>
+        <li id={entry.id}>
           <div>
             <h2>{data.title}</h2>
             <p class="quiet">{data.website ? <a href={data.website}>{data.organisation}</a> : data.organisation}</p>

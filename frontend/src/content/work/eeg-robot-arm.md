@@ -4,7 +4,7 @@ summary: A grant project with Motorola Solutions, which set out to turn brain si
 role: Project manager and engineer, Monash DeepNeuron, on a grant from Motorola Solutions
 start: "2025-03"
 end: "2025-10"
-order: 2
+order: 4
 poster: ../../assets/media/motorola-dream-machine.webp
 alt: A robot arm moves in a laboratory beside a frame of white pipes
 caption: The robot arm moves from set emotiv inferences
@@ -28,11 +28,11 @@ links:
 
 ## The project
 
-This was a grant project with Motorola Solutions, carried out by Monash DeepNeuron. It set out to turn brain signals from a headset into movements of a robot arm, so that people with disabilities could move things without their limbs
+This was a grant project with Motorola Solutions, carried out by [Monash DeepNeuron](/experience#deepneuron-technical-lead). It set out to turn brain signals from a headset into movements of a robot arm, so that people with disabilities could move things without their limbs
 
 ## My contributions
 
-I managed the project. Building the simulation and kinematics logic of the arm and its controller, using a docker framework. Further I built the underlying mathematics and program that turns a recording into movements, and the connection to the headset, which used apache kafka. This data pipeline was assisted with Kartik Vashishta, and Joshua Chua the neural network.
+I managed the project. Building the simulation and kinematics logic of [the arm and its controller](/work/ur-arm-library), using a docker framework. Further I built the underlying mathematics and program that turns a recording into movements, and the connection to the headset, which used apache kafka. This data pipeline was assisted with Kartik Vashishta, and Joshua Chua the neural network.
 
 ## What resulted
 

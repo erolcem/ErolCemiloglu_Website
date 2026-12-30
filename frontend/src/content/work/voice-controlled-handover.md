@@ -40,7 +40,7 @@ A robot arm on a mobile base carried four pipes, one at a time, to a person who 
 
 ## My contributions
 
-I designed, built, and ran the experiment under the supervision of Tanghan Jiang (phd) and professor Yihai Fang at Monash University. I recorded the motion of the people and the robot, processed the measurements in Python, and co-wrote the paper.
+I [designed, built, and ran the experiment](/experience#construction-robotics-research) under the supervision of Tanghan Jiang (phd) and professor Yihai Fang at Monash University. I recorded the motion of the people and the robot, processed the measurements in Python, and co-wrote the paper.
 
 ## What resulted
 
