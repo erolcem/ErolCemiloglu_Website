@@ -27,11 +27,11 @@ language: C++
 
 ## The problem
 
-The Navier-Stokes equations describe how a fluid moves, and they have no general solution that can simply be written down. A program must approximate them in small steps. The project, which began from an interest in astrophysical flows, was to do this visually accurate, yet parallelised enough that the fluid could be watched while it was being computed.
+The Navier-Stokes equations describe how a fluid moves, and they have no general solution. The project, which began from an interest in astrophysical flows, was to do this visually accurate, yet parallelised enough that the fluid could be watched while it was being computed.
 
 ## My contributions
 
-I [managed the project](/experience#deepneuron-technical-lead) and wrote the first version of the solver: the diffusion and transport of the smoke, and then the velocity and pressure steps. I also worked on the boundaries, where the fluid meets the walls, and on building the program under Windows. Kevin Duignan built the solver into the program, and Ahnaf Masud corrected the velocity step. Aydin Ficker and Harper Jones built most of the display and the controls.
+I [managed the project](/experience#deepneuron-technical-lead) and I designed and implemented the mathematical logic of the solver: the diffusion and transport of the smoke, and then the velocity and pressure steps. I also worked on the boundaries, where the fluid meets the walls, and on building the program under Windows. Kevin Duignan built the solver into the program, and Ahnaf Masud corrected the velocity step. Aydin Ficker and Harper Jones built most of the display and the controls.
 
 ## Result
 
