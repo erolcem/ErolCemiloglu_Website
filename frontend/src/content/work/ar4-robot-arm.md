@@ -4,6 +4,7 @@ summary: The AR4 is an open-source arm with six axes. Here its controller and a 
 start: "2026-02"
 end: "2026-02"
 order: 4
+draft: true
 poster: ../../assets/media/ar4-robot-arm.jpg
 alt: A metal robot arm stands on a wooden board beside its wiring and a laptop that shows the control program
 caption: The arm moves on the bench in February 2026.
