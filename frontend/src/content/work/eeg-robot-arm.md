@@ -5,10 +5,9 @@ role: Project manager and engineer, Monash DeepNeuron, on a grant from Motorola 
 start: "2025-03"
 end: "2025-10"
 order: 2
-poster: ../../assets/media/eeg-robot-arm.jpg
+poster: ../../assets/media/motorola-dream-machine.webp
 alt: A robot arm moves in a laboratory beside a frame of white pipes
 caption: The robot arm moves from set emotiv inferences
-video: ../../assets/media/eeg-robot-arm.mp4
 stages:
   - name: Record
     detail: An Emotiv headset records the brain's electrical activity.
