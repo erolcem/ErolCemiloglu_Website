@@ -28,12 +28,16 @@ links:
 
 ## The project
 
-This was a grant project with Motorola Solutions, carried out by Monash DeepNeuron. The purpose was to build and innovate together: Motorola provided the grant, supported the work and reviewed our projects.
+This was a grant project with Motorola Solutions, carried out by Monash DeepNeuron. It set out to turn brain signals from a headset into movements of a robot arm, so that people with disabilities could move things without their limbs
 
 ## My contributions
 
-I managed the project. I also built the simulation of the arm and its controller, the program that turns a recording into movements, and the connection to the headset. Kartik Vashishta helped built the main data pipeline, and Joshua Chua the neural network.
+I managed the project. Building the simulation and kinematics logic of the arm and its controller, using a docker framework. Further I built the underlying mathematics and program that turns a recording into movements, and the connection to the headset, which used apache kafka. This data pipeline was assisted with Kartik Vashishta, and Joshua Chua the neural network.
 
 ## What resulted
 
 We built software that takes a recording from the headset through to commands for the arm. Monash Engineering presents the project in a [short video](https://www.youtube.com/watch?v=gy8rWe713js).
+
+## Observations 
+
+EEG is useful for a small classification of different actuations, like buttons. However even with lightning fast inference and data transmission time, brain waves sit in the 0.5-60 Hz range, making them very slow for practical use.
