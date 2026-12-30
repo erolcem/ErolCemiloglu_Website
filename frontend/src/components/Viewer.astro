@@ -56,7 +56,8 @@ const wordsFor = ({ data }: Work) => {
               <p>{summary}</p>
               <Links entry={entry} />
               {measure && <Measure measure={measure} />}
-              <Stages stages={stages} />
+              {/* A measured result leaves no room for the stages, which the project's page shows as well. */}
+              {!measure && <Stages stages={stages} />}
               {poster && !measure && <p class="quiet caption">{caption}</p>}
             </div>
           </section>

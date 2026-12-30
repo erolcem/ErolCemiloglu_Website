@@ -60,7 +60,7 @@ Each entry gives the choice, the reason for it and what was rejected. All of the
 
 ## Home is one viewer
 
-**Choice.** Home names every project in a list, beside one screen that shows the footage, the result, the stages and the code of the chosen one. On a computer the pointer or the keyboard chooses. On a wide touch screen the first tap on a name shows the project, and a second opens it. On a phone the screen stays at the top, and the list chooses as it scrolls beneath. Work keeps every summary in plain rows.
+**Choice.** Home names every project in a list, beside one screen that shows the footage, the result or the stages, and the code of the chosen one. On a computer the pointer or the keyboard chooses. On a wide touch screen the first tap on a name shows the project, and a second opens it. On a phone the screen stays at the top, and the list chooses as it scrolls beneath. Work keeps every summary in plain rows.
 
 **Reason.** A visitor sees the extent of the work on the first screen, and each new project adds one line. Evidence always appears in the same place, so projects are easy to compare. The page scrolls in the ordinary way, because people lose their way on pages that take control of scrolling. The arrangement was tested with thirty projects.
 
