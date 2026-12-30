@@ -7,7 +7,7 @@ end: "2025-10"
 order: 2
 poster: ../../assets/media/eeg-robot-arm.jpg
 alt: A robot arm moves in a laboratory beside a frame of white pipes
-caption: The robot arm moves beside a frame of pipes in the laboratory, October 2025.
+caption: The robot arm moves from set emotiv inferences
 video: ../../assets/media/eeg-robot-arm.mp4
 stages:
   - name: Record
@@ -29,12 +29,12 @@ links:
 
 ## The project
 
-This was a grant project with Motorola Solutions, carried out by Monash DeepNeuron, a student team at Monash University. The purpose was to build and innovate together: Motorola provided the grant, supported the work and reviewed our projects.
+This was a grant project with Motorola Solutions, carried out by Monash DeepNeuron. The purpose was to build and innovate together: Motorola provided the grant, supported the work and reviewed our projects.
 
 ## My contributions
 
-I managed the project. I also built the simulation of the arm and its controller, the program that turns a recording into movements, and the connection to the headset. Kartik Vashishta built the main data pipeline, and Joshua Chua the neural network.
+I managed the project. I also built the simulation of the arm and its controller, the program that turns a recording into movements, and the connection to the headset. Kartik Vashishta helped built the main data pipeline, and Joshua Chua the neural network.
 
 ## What resulted
 
-We built software that takes a recording from the headset through to commands for the arm. Monash Engineering presents the project in a short video. The public repository holds an earlier version of the software.
+We built software that takes a recording from the headset through to commands for the arm. Monash Engineering presents the project in a [short video](https://www.youtube.com/watch?v=gy8rWe713js).
