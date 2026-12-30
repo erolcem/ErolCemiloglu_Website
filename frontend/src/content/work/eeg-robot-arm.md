@@ -1,5 +1,5 @@
 ---
-title: Mind controlled Robot Arm
+title: Mind controlled robot arm
 summary: A grant project with Motorola Solutions, which set out to turn brain signals from a headset into movements of a robot arm, so that people with disabilities could move things without their limbs.
 role: Project manager and engineer, Monash DeepNeuron, on a grant from Motorola Solutions
 start: "2025-03"
