@@ -1,49 +1,40 @@
 ---
 title: Turning brain signals into robot commands
-summary: A student project that measures the electrical activity of the brain and converts it into movements for a robot arm. I managed it and helped to engineer the software.
-role: Project manager and engineer, with Monash DeepNeuron
+summary: A grant project with Motorola Solutions, which set out to turn brain signals from a headset into movements of a robot arm, so that people with disabilities could move things without their limbs.
+role: Project manager and engineer, Monash DeepNeuron, on a grant from Motorola Solutions
 start: "2025-03"
-end: "2025-08"
+end: "2025-10"
 order: 2
 poster: ../../assets/media/eeg-robot-arm.jpg
 alt: A robot arm moves in a laboratory beside a frame of white pipes
-caption: The robot arm moves in the laboratory in October 2025. The recording shows its motion and does not show what commanded it.
+caption: The robot arm moves beside a frame of pipes in the laboratory, October 2025.
 video: ../../assets/media/eeg-robot-arm.mp4
+stages:
+  - name: Record
+    detail: An Emotiv headset records the brain's electrical activity.
+  - name: Separate
+    detail: Software splits the signal into bands of frequency, such as alpha and beta.
+  - name: Decide
+    detail: The strength of the bands is turned into a direction of movement.
+  - name: Move
+    detail: The direction is sent to a Universal Robots arm as a speed.
 tools: [Python, PyTorch, Apache Kafka, Lab Streaming Layer, Docker, Emotiv headset, Universal Robots arm]
 repo: MonashDeepNeuron/Motorola-Dream-Machine
-stages:
-  - name: Recording
-    detail: An Emotiv headset records the brain's electrical activity.
-  - name: Frequencies
-    detail: A program measures the power in five bands of frequency.
-  - name: Rule
-    detail: A fixed rule turns the strongest bands into a direction of movement.
-  - name: Limits
-    detail: Movement stops along any axis that nears its limit.
-  - name: Commands
-    detail: A second program can send the movements to a Universal Robots arm.
-needs:
-  - What moved the arm in the recording of 8 October 2025. The page says that the recording does not show it.
-  - Why the team chose these parts, and one alternative that you rejected.
-  - A measured result, such as the delay from signal to movement.
-  - Which parts you built yourself and which parts others built.
-  - The month in which the project ended. The page says August 2025, and the last change to the code came in October.
+links:
+  - label: Video of the project
+    url: https://www.youtube.com/watch?v=gy8rWe713js
+  - label: The project at Monash DeepNeuron
+    url: https://deepneuron.org/oc-projects
 ---
 
-## The problem
+## The project
 
-The electrical activity of the brain can be recorded by electrodes on the scalp, a method called electroencephalography (EEG). The project explored how such a signal could become commands for a robot arm.
+This was a grant project with Motorola Solutions, carried out by Monash DeepNeuron, a student team at Monash University. The purpose was to build and innovate together: Motorola provided the grant, supported the work and reviewed our projects.
 
-## What I did
+## My contributions
 
-I managed the project and helped to engineer the software between the headset and the arm. Monash DeepNeuron, a student team at Monash University, carried out the work with a grant from Motorola.
+I managed the project. I also built the simulation of the arm and its controller, the program that turns a recording into movements, and the connection to the headset. Kartik Vashishta built the main data pipeline, and Joshua Chua the neural network.
 
-## How it works
+## What resulted
 
-The repository holds two routes from the signal to a command. The first, which is drawn above, reads a recording and measures the power in five bands of frequency. A fixed rule assigns a direction to each band, such that the strongest bands decide where the arm should go. It makes no attempt to infer what the person intends.
-
-The second route is meant to make that inference. Samples travel through Apache Kafka, which passes messages between programs, to a neural network called EEG2Arm, which chooses one of five commands. This route is unfinished, because the network has not been trained on real recordings.
-
-## What governed the design
-
-The output is meant to move a real machine, so a wrong command has physical consequences. Both routes therefore limit the movement that they may request, and the second also refuses a command when the network is not confident enough.
+We built software that takes a recording from the headset through to commands for the arm. Monash Engineering presents the project in a short video. The public repository holds an earlier version of the software.
