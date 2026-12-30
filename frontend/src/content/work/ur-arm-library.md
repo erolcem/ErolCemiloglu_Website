@@ -11,7 +11,7 @@ video: ../../assets/media/eeg-robot-arm.mp4
 repo: erolcem/Universal_robotics_controller
 tools: [Python, ur_rtde, ROS 2, URSim, Docker, UR10e arm]
 links:
-  - label: The early draft in ROS 2
+  - label: Earlier iteration in ROS 2
     url: https://github.com/erolcem/construction-robotics-pipeline
 stages:
   - name: Command
