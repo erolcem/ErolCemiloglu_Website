@@ -1,28 +1,39 @@
 ---
-title: Running an AR4 robot arm
-summary: The AR4 is an open-source arm with six axes. Here its controller and a laptop drive it on a bench.
+title: Building an AR4 robot arm
+summary: I built a robot arm with six axes by hand, which took 3D printing, mechanical assembly, soldering, wiring and the testing of its joints.
 start: "2026-02"
 end: "2026-02"
 order: 4
-draft: true
 poster: ../../assets/media/ar4-robot-arm.jpg
 alt: A metal robot arm stands on a wooden board beside its wiring and a laptop that shows the control program
 caption: The arm moves on the bench in February 2026.
+stages:
+  - name: Print
+    detail: Parts for the arm are made on a 3D printer.
+  - name: Assemble
+    detail: The parts and the motors are put together into six joints.
+  - name: Wire
+    detail: The electronics are soldered and wired to the motors.
+  - name: Test
+    detail: The joints are moved and tested, and faults are diagnosed.
 video: ../../assets/media/ar4-robot-arm.mp4
+tools: [3D printing, Mechanical assembly, Soldering, Wiring, Stepper motors, Arduino]
 links:
   - label: The AR4 design
     url: https://www.anninrobotics.com
 needs:
-  - What you did yourself, such as building the arm, wiring it, or changing its software.
-  - What the arm was meant to do, and whether it did.
-  - When the work on it began and ended. The page gives only the month of the recording.
+  - When the building of the arm began and ended. The page gives only the month of the recording.
   - One thing that went wrong, and how you solved it.
 ---
 
-## The arm
+## The hardware
 
-The AR4 is a small robot arm with six axes, designed by Chris Annin and published for others to build. Stepper motors drive its joints.
+I built this arm from parts to movement. I 3D printed parts, assembled the structure and its six joints, soldered the electronics, and wired the motors to their controller.
 
-## What the recording shows
+## Testing and diagnosis
 
-The arm changes its pose beside its open wiring, while the laptop behind it runs the control program.
+I tested the joints, and diagnosed the faults that appeared in them. This also required joint kinematics, which relates the angles of the joints to the position of the tool at the end of the arm.
+
+## Where it stands
+
+The arm moves on the bench under its control program, as the recording shows, and has not yet been given a task. The design is the AR4, by Chris Annin of [Annin Robotics](https://www.anninrobotics.com), who publishes it for others to build.
