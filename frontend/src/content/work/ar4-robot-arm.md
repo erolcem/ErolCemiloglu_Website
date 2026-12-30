@@ -1,12 +1,12 @@
 ---
 title: Building an AR4 robot arm
-summary: I built a robot arm with six axes by hand, which took 3D printing, mechanical assembly, soldering, wiring and the testing of its joints.
+summary: I built a robot arm with six axes from scratch, which took 3D printing, mechanical assembly, soldering, wiring, kinematics testing and firmware implementation.
 start: "2026-02"
 end: "2026-02"
 order: 2
 poster: ../../assets/media/ar4-robot-arm.jpg
 alt: A metal robot arm stands on a wooden board beside its wiring and a laptop that shows the control program
-caption: The arm moves on the bench in February 2026.
+caption: The arm moves on the bench using a self made controller.
 stages:
   - name: Print
     detail: Parts for the arm are made on a 3D printer.
@@ -32,8 +32,8 @@ I built this arm from parts to movement, as part of [my work at MindPerfect](/ex
 
 ## Testing and diagnosis
 
-I tested the joints, and diagnosed the faults that appeared in them. This also required joint kinematics, which relates the angles of the joints to the position of the tool at the end of the arm.
+I tested the joints, and diagnosed the faults that appeared in them. This also required joint kinematics, which relates the angles of the joints to the position of the tool at the end of the arm. And further, built the firmware that it would run on for basic movement. 
 
 ## Where it stands
 
-The arm moves on the bench under its control program, as the recording shows, and has not yet been given a task. The design is the AR4, by Chris Annin of [Annin Robotics](https://www.anninrobotics.com), who publishes it for others to build.
+The arm moves on the bench under its control program, as the recording shows, and is a foundation for further tasks. The design is the AR4, by Chris Annin of [Annin Robotics](https://www.anninrobotics.com), who publishes it for others to build.
