@@ -1,5 +1,5 @@
 ---
-title: A self-hosted language model
+title: Self-hosted language model
 summary: A language model that runs on a free graphics processor in the cloud and answers Python programs on my own computer.
 start: "2025-11"
 end: "2026-01"
