@@ -1,30 +1,36 @@
 ---
 title: A self-hosted language model
-summary: The model runs on a borrowed cloud graphics processor and answers a Python program on my own computer.
-start: "2025"
-end: "2025"
+summary: A language model that runs on a free graphics processor in the cloud and answers Python programs on my own computer.
+start: "2025-11"
+end: "2026-01"
 order: 7
 poster: ../../assets/media/self-hosted-language-model.jpg
 alt: A terminal shows a conversation in which the model questions a student about operational amplifiers
 caption: The study program in its tutor mode. The model checks each answer and asks the next question, and the waiting time is shown as it was.
+stages:
+  - name: Host
+    detail: A notebook on Google Colab runs the model on a free graphics processor.
+  - name: Tunnel
+    detail: ngrok gives the notebook an address that other computers can reach.
+  - name: Ask
+    detail: A Python class sends the question with the conversation so far.
+  - name: Answer
+    detail: The reply comes back and joins the conversation.
 video: ../../assets/media/self-hosted-language-model.mp4
-tools: [Python, Ollama, Qwen 2.5, Google Colab, ngrok]
+tools: [Python, Ollama, Qwen 2.5, Google Colab, ngrok, ROS 2]
 repo: erolcem/LLM_API
-needs:
-  - Why you built it instead of paying for a service, in a sentence of your own.
-  - The usual time to an answer, if you have measured it.
 ---
 
-## The problem
+## The project
 
-A language model of a useful size needs more memory than the graphics processor of an ordinary laptop has. Google Colab lends out such a processor without charge, but only for a few hours at a time and only inside a notebook in the browser. This project lets a program on another computer use the model in that notebook.
+A language model of a useful size needs more memory than the graphics processor of an ordinary laptop has, and Google Colab lends out a larger one without charge. I set out to run a model there and call it from my own programs, as a remote part of larger projects.
 
-## How it works
+## What I built
 
-A script in the notebook installs Ollama, which runs the model, and downloads Qwen 2.5 with 14 billion parameters. It then opens a tunnel, so that a program elsewhere can send requests to the notebook. On my computer, one Python class sends each message and keeps the conversation.
+A script in the notebook installs and starts Qwen 2.5, with 14 billion parameters, and opens the tunnel. On my computer, one Python class holds the conversation. It keeps the latest 50 messages, because the model can attend to only so much text at once, and it can replace a long conversation with the model's own summary.
 
-The recording shows a small study program built on that class. In its tutor mode the model is told never to explain a topic directly, and to lead the student to the answer with one question at a time.
+On that class I wrote a study program, and a ROS 2 node that gives the model a robot's state and publishes its reply as a command.
 
-## What governed the design
+## What resulted
 
-The model can attend to only so much text at once, so a long conversation has to be cut. The class keeps the latest 50 messages and drops the oldest first. It can also ask the model to summarise the conversation and continue from the summary, which keeps the main facts at the cost of the detail.
+The recording shows the study program, in which the model leads a student to the answer one question at a time. The free processor is lent for only a few hours, after which the notebook must be started again.
